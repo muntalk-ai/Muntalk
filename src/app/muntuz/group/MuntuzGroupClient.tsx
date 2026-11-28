@@ -7,11 +7,14 @@
 // Photos use the locked official faces; the debut-stage photo is a still
 // from the "Say Hi" MV, the episode photos are the house photos + MV stills.
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { EPISODES, GROUP_DICT, LANGS } from './groupData';
 import type { Lang } from './groupData';
 
 const SUNO_SAY_HI = 'https://suno.com/song/3abdeff9-b70e-43b3-afc8-bc59cf8a8ef0';
+// "Say Hi" — latest MV version lives on YouTube (replaces the old on-site
+// /muntuz/say-hi-mv.mp4 modal player).
+const YT_SAY_HI = 'https://www.youtube.com/watch?v=BZoXGhRmBQ0';
 // "Hello, Dream!" — third single. The MV lives on YouTube (no MP3 on the
 // site for this one); the thumbnail below is YouTube's own poster frame.
 const YT_HELLO_DREAM = 'https://www.youtube.com/watch?v=IgO1mEgwPJs';
@@ -23,82 +26,15 @@ const SUNO_HELLO_DREAM = 'https://suno.com/song/56b90a18-e982-45d5-ae4b-ed831ebe
 export default function MuntuzGroupClient() {
   const [lang, setLang] = useState<Lang>('en');
   const [epFilter, setEpFilter] = useState('All');
-  const [showMv, setShowMv] = useState(false);
   const [showHelloMv, setShowHelloMv] = useState(false);
-  const mvRef = useRef<HTMLVideoElement>(null);
-  const mvDialogRef = useRef<HTMLDivElement>(null);
-  const [mvExpanded, setMvExpanded] = useState(false);
-  const [mvFullscreen, setMvFullscreen] = useState(false);
 
-  // Keep the fullscreen toggle label in sync even when the user exits
-  // native fullscreen via Esc instead of the button.
-  useEffect(() => {
-    const onChange = () => setMvFullscreen(!!document.fullscreenElement);
-    document.addEventListener('fullscreenchange', onChange);
-    return () => document.removeEventListener('fullscreenchange', onChange);
-  }, []);
-
-  // QA 11-16 Muntuz D12: the landing "Watch the 'Say Hi' MV" button links
-  // here with ?mv=1 — open the MV dialog (autoPlay) on arrival instead of
-  // landing on the group page and making the guest find the button.
+  // QA 11-16 Muntuz D12: old links to /muntuz/group?mv=1 used to open the
+  // on-site MV dialog. The MV now lives on YouTube, so send them there.
   useEffect(() => {
     try {
-      if (new URLSearchParams(window.location.search).get('mv') === '1') setShowMv(true);
+      if (new URLSearchParams(window.location.search).get('mv') === '1') window.location.replace(YT_SAY_HI);
     } catch {}
   }, []);
-
-  // Explicit fullscreen button: the native controls' fullscreen button can
-  // be missing/disabled when the page sits in an iframe without
-  // allowfullscreen or on iOS quirks, so offer one directly.
-  //
-  // D26 (11-16 guest QA — contradicts #203's "already fixed"): the old
-  // version called video.requestFullscreen() and silently swallowed the
-  // rejection. When the page sits in an iframe without allowfullscreen
-  // (or the browser denies fullscreen for any other reason) the promise
-  // rejects and the button visibly does nothing — the exact reported
-  // symptom. Fix: try the real Fullscreen API first (video, then iOS
-  // webkitEnterFullscreen, then the dialog container), and fall back to
-  // expanding the dialog to fill the viewport via CSS, so the button
-  // ALWAYS visibly does something. The button toggles back off.
-  const enterMvFullscreen = async () => {
-    // Toggle off: already in native fullscreen, or in the CSS-expanded fallback.
-    if (document.fullscreenElement) {
-      try { await document.exitFullscreen(); } catch { /* noop */ }
-      setMvExpanded(false);
-      return;
-    }
-    if (mvExpanded) { setMvExpanded(false); return; }
-    const video = mvRef.current;
-    if (video) {
-      const v = video as HTMLVideoElement & { webkitEnterFullscreen?: () => void };
-      try {
-        if (typeof video.requestFullscreen === 'function') {
-          await video.requestFullscreen();
-          return;
-        }
-        // iOS Safari: no requestFullscreen on video — use the video-only API.
-        if (typeof v.webkitEnterFullscreen === 'function') {
-          v.webkitEnterFullscreen();
-          return;
-        }
-      } catch { /* denied (e.g. iframe without allowfullscreen) — fall through */ }
-    }
-    // Fallback 1: fullscreen the dialog container instead of the video.
-    const dialog = mvDialogRef.current;
-    if (dialog && typeof dialog.requestFullscreen === 'function') {
-      try {
-        await dialog.requestFullscreen();
-        return;
-      } catch { /* denied — fall through to the CSS fallback */ }
-    }
-    // Fallback 2 (always works): expand the dialog to fill the viewport.
-    setMvExpanded(true);
-  };
-
-  const closeMv = () => {
-    setMvExpanded(false);
-    setShowMv(false);
-  };
 
   const t = (key: string) => GROUP_DICT[lang][key] ?? GROUP_DICT.en[key] ?? key;
 
@@ -166,13 +102,14 @@ export default function MuntuzGroupClient() {
             </p>
             <p className="mt-1 text-xl font-extrabold">“Say Hi”</p>
             <p className="mt-1 text-sm text-slate-600">{t('songMeta')}</p>
-            <button
-              type="button"
-              onClick={() => setShowMv(true)}
+            <a
+              href={YT_SAY_HI}
+              target="_blank"
+              rel="noopener noreferrer"
               className="mt-3 inline-block rounded-full bg-amber-400 px-5 py-2.5 text-sm font-bold text-slate-900 hover:bg-amber-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
             >
               {t('watchMvBtn')}
-            </button>
+            </a>
             <a
               href={SUNO_SAY_HI}
               target="_blank"
@@ -312,58 +249,6 @@ export default function MuntuzGroupClient() {
             </a>
           </p>
         </section>
-
-        {/* MV player — the produced “Say Hi” video plays right here; Suno stays as a second link. */}
-        {showMv && (
-          <div
-            className={mvExpanded ? 'fixed inset-0 z-50 flex items-center justify-center bg-black' : 'fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4'}
-            onClick={closeMv}
-            role="dialog"
-            aria-modal="true"
-            aria-label="MUNTUZ — Say Hi music video"
-          >
-            <div
-              ref={mvDialogRef}
-              className={mvExpanded ? 'h-full w-full overflow-hidden bg-black' : 'w-full max-w-2xl overflow-hidden rounded-2xl bg-black shadow-2xl'}
-              onClick={(e) => e.stopPropagation()}
-            >
-              <div className="flex items-center justify-between px-4 py-2">
-                <p className="text-sm font-bold text-white">MUNTUZ — “Say Hi”</p>
-                <div className="flex items-center gap-2">
-                  <button
-                    type="button"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      enterMvFullscreen();
-                    }}
-                    aria-label={mvFullscreen || mvExpanded ? 'Exit fullscreen' : 'Fullscreen'}
-                    title={mvFullscreen || mvExpanded ? 'Exit fullscreen' : 'Fullscreen'}
-                    className="rounded-full bg-white/10 px-3 py-1 text-sm font-bold text-white hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
-                  >
-                    {mvFullscreen || mvExpanded ? '⛶ Exit' : '⛶'}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={closeMv}
-                    aria-label="Close"
-                    className="rounded-full bg-white/10 px-3 py-1 text-sm font-bold text-white hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
-                  >
-                    ✕
-                  </button>
-                </div>
-              </div>
-              <video
-                ref={mvRef}
-                src="/muntuz/say-hi-mv.mp4"
-                poster="/muntuz/ep-studio-stage.webp"
-                controls
-                autoPlay
-                playsInline
-                className={mvExpanded ? 'h-[calc(100dvh-41px)] w-full bg-black object-contain' : 'aspect-[3/2] w-full bg-black'}
-              />
-            </div>
-          </div>
-        )}
 
         {/* “Hello, Dream!” MV — plays the YouTube embed in the same modal
             pattern; YouTube's own player supplies fullscreen. */}
