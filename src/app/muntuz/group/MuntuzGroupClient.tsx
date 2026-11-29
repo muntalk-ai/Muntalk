@@ -1,8 +1,8 @@
 'use client';
 
 // MUNTUZ group page (client part) — /muntuz/group.
-// The debut single "Say Hi", the new single "Hello, Dream!" (YouTube MV
-// + Suno) and the dorm-episodes gallery live here, on their own page, so
+// The latest single, the Discography grid (all MVs on YouTube
+// @muntuz_com), the debut "Say Hi" story and the dorm-episodes gallery live here, on their own page, so
 // the main page stays a simple language-exchange landing.
 // Photos use the locked official faces; the debut-stage photo is a still
 // from the "Say Hi" MV, the episode photos are the house photos + MV stills.
@@ -12,21 +12,45 @@ import { EPISODES, GROUP_DICT, LANGS } from './groupData';
 import type { Lang } from './groupData';
 
 const SUNO_SAY_HI = 'https://suno.com/song/3abdeff9-b70e-43b3-afc8-bc59cf8a8ef0';
-// "Say Hi" — latest MV version lives on YouTube (replaces the old on-site
-// on-site modal player; the mp4 was removed 2026-11-28).
-const YT_SAY_HI = 'https://www.youtube.com/watch?v=BZoXGhRmBQ0';
-// "Hello, Dream!" — third single. The MV lives on YouTube (no MP3 on the
-// site for this one); the thumbnail below is YouTube's own poster frame.
-const YT_HELLO_DREAM = 'https://www.youtube.com/watch?v=IgO1mEgwPJs';
-const YT_HELLO_DREAM_EMBED = 'https://www.youtube-nocookie.com/embed/IgO1mEgwPJs';
-const YT_HELLO_DREAM_THUMB = 'https://i.ytimg.com/vi/IgO1mEgwPJs/maxresdefault.jpg';
-const YT_HELLO_DREAM_THUMB_FALLBACK = 'https://i.ytimg.com/vi/IgO1mEgwPJs/hqdefault.jpg';
 const SUNO_HELLO_DREAM = 'https://suno.com/song/56b90a18-e982-45d5-ae4b-ed831ebe0969';
+
+// All MVs live on the official MUNTUZ YouTube channel (@muntuz_com).
+// To add a song: add ONE line at the top of SONGS (newest first). The
+// first entry is shown as the big "Latest single" card; every entry is
+// listed in the Discography grid.
+type Song = { id: string; title: string; suno?: string };
+const SONGS: Song[] = [
+  { id: 'rTrMNreTnQw', title: 'Fizz Pop' },
+  { id: 'FBbdDG1iSz8', title: 'Hello, Dream!', suno: SUNO_HELLO_DREAM },
+  { id: 'sxKD6aYu-Nc', title: 'Say Hi', suno: SUNO_SAY_HI },
+];
+const SAY_HI_ID = 'sxKD6aYu-Nc';
+const ytWatch = (id: string) => `https://www.youtube.com/watch?v=${id}`;
+const ytEmbed = (id: string) => `https://www.youtube-nocookie.com/embed/${id}`;
+const ytThumb = (id: string) => `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`;
+const ytThumbFallback = (id: string) => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+const YT_SAY_HI = ytWatch(SAY_HI_ID);
+
+function Thumb({ song, className }: { song: Song; className: string }) {
+  return (
+    <img
+      src={ytThumb(song.id)}
+      onError={(e) => {
+        const img = e.currentTarget;
+        if (img.src !== ytThumbFallback(song.id)) img.src = ytThumbFallback(song.id);
+      }}
+      alt={`MUNTUZ — “${song.title}” music video`}
+      loading="lazy"
+      className={className}
+    />
+  );
+}
 
 export default function MuntuzGroupClient() {
   const [lang, setLang] = useState<Lang>('en');
   const [epFilter, setEpFilter] = useState('All');
-  const [showHelloMv, setShowHelloMv] = useState(false);
+  const [mvSong, setMvSong] = useState<Song | null>(null);
+  const latest = SONGS[0];
 
   // QA 11-16 Muntuz D12: old links to /muntuz/group?mv=1 used to open the
   // on-site MV dialog. The MV now lives on YouTube, so send them there.
@@ -74,12 +98,39 @@ export default function MuntuzGroupClient() {
       </div>
 
       <div className="mx-auto max-w-md px-5 pb-12 pt-8 sm:max-w-2xl">
-        {/* Debut */}
+        {/* Latest single — always SONGS[0]. */}
         <section>
-          <p className="mx-auto w-fit rounded-full bg-amber-400 px-4 py-1.5 text-xs font-extrabold text-slate-900">
-            🎉 {t('debutJust')}
+          <p className="mx-auto w-fit rounded-full bg-violet-600 px-4 py-1.5 text-xs font-extrabold text-white">
+            ✨ {t('latestBadge')}
           </p>
-          <p className="mt-3 text-center text-xs font-bold uppercase tracking-[0.2em] text-violet-600">
+          <div className="mt-4 rounded-3xl bg-white p-5 shadow-md ring-1 ring-slate-100">
+            <button
+              type="button"
+              onClick={() => setMvSong(latest)}
+              aria-label={`Play “${latest.title}” music video`}
+              className="relative block w-full overflow-hidden rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500"
+            >
+              <Thumb song={latest} className="aspect-video h-auto w-full object-cover" />
+              <span className="absolute inset-0 flex items-center justify-center" aria-hidden="true">
+                <span className="flex h-14 w-14 items-center justify-center rounded-full bg-black/60 text-xl text-white">▶</span>
+              </span>
+            </button>
+            <p className="mt-4 text-xs font-bold uppercase tracking-wider text-slate-400">{t('latestLabel')}</p>
+            <p className="mt-1 text-xl font-extrabold">“{latest.title}”</p>
+            <a
+              href={ytWatch(latest.id)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-3 inline-block rounded-full bg-amber-400 px-5 py-2.5 text-sm font-bold text-slate-900 hover:bg-amber-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
+            >
+              {t('youtubeLink')}
+            </a>
+          </div>
+        </section>
+
+        {/* Debut */}
+        <section className="mt-12">
+          <p className="text-center text-xs font-bold uppercase tracking-[0.2em] text-violet-600">
             {t('debutKicker')}
           </p>
           <h1 className="mt-2 text-center text-2xl font-extrabold">
@@ -144,58 +195,45 @@ export default function MuntuzGroupClient() {
             </div>
           </div>
 
-          {/* New single — “Hello, Dream!” (YouTube MV + Suno). */}
-          <div className="mt-6 rounded-3xl bg-white p-5 shadow-md ring-1 ring-slate-100">
-            <p className="w-fit rounded-full bg-violet-600 px-3 py-1 text-xs font-extrabold text-white">
-              ✨ {t('newSongBadge')}
-            </p>
-            <a
-              href={YT_HELLO_DREAM}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-4 block"
-            >
-              <img
-                src={YT_HELLO_DREAM_THUMB}
-                onError={(e) => {
-                  const img = e.currentTarget;
-                  if (img.src !== YT_HELLO_DREAM_THUMB_FALLBACK) {
-                    img.src = YT_HELLO_DREAM_THUMB_FALLBACK;
-                  }
-                }}
-                alt="MUNTUZ — “Hello, Dream!” music video"
-                loading="lazy"
-                className="h-auto w-full rounded-2xl object-cover"
-              />
-            </a>
-            <p className="mt-4 text-xs font-bold uppercase tracking-wider text-slate-400">
-              {t('newSongLabel')}
-            </p>
-            <p className="mt-1 text-xl font-extrabold">“Hello, Dream!”</p>
-            <p className="mt-1 text-sm text-slate-600">{t('newSongMeta')}</p>
-            <button
-              type="button"
-              onClick={() => setShowHelloMv(true)}
-              className="mt-3 inline-block rounded-full bg-amber-400 px-5 py-2.5 text-sm font-bold text-slate-900 hover:bg-amber-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
-            >
-              {t('watchHelloBtn')}
-            </button>
-            <a
-              href={YT_HELLO_DREAM}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="ml-3 mt-3 inline-block text-sm font-bold text-violet-700 hover:text-violet-900"
-            >
-              {t('youtubeLink')}
-            </a>
-            <a
-              href={SUNO_HELLO_DREAM}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="ml-3 mt-3 inline-block text-sm font-bold text-violet-700 hover:text-violet-900"
-            >
-              {t('sunoLink')}
-            </a>
+        </section>
+
+        {/* Discography — every song, newest first. */}
+        <section className="mt-12">
+          <h2 className="text-center text-xl font-extrabold">{t('discoTitle')}</h2>
+          <div className="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-3">
+            {SONGS.map((song) => (
+              <article key={song.id} className="overflow-hidden rounded-2xl bg-white shadow-md ring-1 ring-slate-100">
+                <button
+                  type="button"
+                  onClick={() => setMvSong(song)}
+                  aria-label={`Play “${song.title}” music video`}
+                  className="block w-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500"
+                >
+                  <Thumb song={song} className="aspect-video h-auto w-full object-cover" />
+                </button>
+                <div className="p-3">
+                  <h3 className="text-sm font-extrabold">“{song.title}”</h3>
+                  <a
+                    href={ytWatch(song.id)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-1 block text-xs font-bold text-violet-700 hover:text-violet-900"
+                  >
+                    {t('youtubeLink')}
+                  </a>
+                  {song.suno && (
+                    <a
+                      href={song.suno}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-1 block text-xs font-bold text-violet-700 hover:text-violet-900"
+                    >
+                      {t('sunoLink')}
+                    </a>
+                  )}
+                </div>
+              </article>
+            ))}
           </div>
         </section>
 
@@ -250,25 +288,25 @@ export default function MuntuzGroupClient() {
           </p>
         </section>
 
-        {/* “Hello, Dream!” MV — plays the YouTube embed in the same modal
-            pattern; YouTube's own player supplies fullscreen. */}
-        {showHelloMv && (
+        {/* MV modal — YouTube embed for whichever song was tapped;
+            YouTube's own player supplies fullscreen. */}
+        {mvSong && (
           <div
             className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4"
-            onClick={() => setShowHelloMv(false)}
+            onClick={() => setMvSong(null)}
             role="dialog"
             aria-modal="true"
-            aria-label="MUNTUZ — Hello, Dream! music video"
+            aria-label={`MUNTUZ — ${mvSong.title} music video`}
           >
             <div
               className="w-full max-w-2xl overflow-hidden rounded-2xl bg-black shadow-2xl"
               onClick={(e) => e.stopPropagation()}
             >
               <div className="flex items-center justify-between px-4 py-2">
-                <p className="text-sm font-bold text-white">MUNTUZ — “Hello, Dream!”</p>
+                <p className="text-sm font-bold text-white">MUNTUZ — “{mvSong.title}”</p>
                 <button
                   type="button"
-                  onClick={() => setShowHelloMv(false)}
+                  onClick={() => setMvSong(null)}
                   aria-label="Close"
                   className="rounded-full bg-white/10 px-3 py-1 text-sm font-bold text-white hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
                 >
@@ -276,8 +314,9 @@ export default function MuntuzGroupClient() {
                 </button>
               </div>
               <iframe
-                src={YT_HELLO_DREAM_EMBED}
-                title="MUNTUZ — Hello, Dream! (Official Music Video)"
+                key={mvSong.id}
+                src={ytEmbed(mvSong.id)}
+                title={`MUNTUZ — ${mvSong.title} (Official Music Video)`}
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                 allowFullScreen
                 className="aspect-video w-full bg-black"
