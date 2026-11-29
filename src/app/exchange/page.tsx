@@ -555,15 +555,32 @@ function normalizeLangName(value: string | undefined): string | undefined {
   return map[key] ?? value;
 }
 
+// MUNTUZ members (Jay 2026-11-28): the 5 celebrity partners introduce
+// themselves as MUNTUZ members ("Sofia from the K-pop girl group MUNTUZ") in the greeting.
+// Every other partner keeps the plain name, so their greeting is unchanged.
+const MUNTUZ_NAME: Record<string, (name: string) => string> = {
+  English: (name) => `${name} from the K-pop girl group MUNTUZ`,
+  Korean: (name) => `K팝 걸그룹 MUNTUZ의 ${name}`,
+  Spanish: (name) => `${name}, del grupo femenino de K-pop MUNTUZ`,
+  Japanese: (name) => `K-POPガールズグループMUNTUZの${name}`,
+  Portuguese: (name) => `${name}, do grupo feminino de K-pop MUNTUZ`,
+};
+
+function greetName(p: AiPartner, lang: string): string {
+  if (!p.muntuzRole) return p.name;
+  const fmt = MUNTUZ_NAME[lang] ?? MUNTUZ_NAME.English;
+  return fmt(p.name);
+}
+
 function greetingForChat(p: AiPartner, target: string, native?: string): string {
   const targetName = normalizeLangName(target) ?? target;
   const nativeName = normalizeLangName(native);
   const build = GREETING_BY_TARGET[targetName];
-  const targetGreeting = build ? build(p.name) : p.greeting;
+  const targetGreeting = build ? build(greetName(p, targetName)) : p.greeting;
   const hello = nativeName ? NATIVE_HELLO[nativeName] : undefined;
   const ask = nativeName ? ASK_LANGUAGE[nativeName] : undefined;
   if (!hello || !ask || nativeName === targetName) return targetGreeting;
-  return `${hello(p.name)}\n${targetGreeting}\n${ask}`;
+  return `${hello(greetName(p, nativeName!))}\n${targetGreeting}\n${ask}`;
 }
 
 // Chat-room message timestamps + date dividers (Jay 2026-11-20): the
