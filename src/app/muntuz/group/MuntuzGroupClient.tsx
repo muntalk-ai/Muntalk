@@ -130,10 +130,7 @@ export default function MuntuzGroupClient() {
 
         {/* Debut */}
         <section className="mt-12">
-          <p className="mx-auto w-fit rounded-full bg-amber-400 px-4 py-1.5 text-xs font-extrabold text-slate-900">
-            🎉 {t('debutJust')}
-          </p>
-          <p className="mt-3 text-center text-xs font-bold uppercase tracking-[0.2em] text-violet-600">
+          <p className="text-center text-xs font-bold uppercase tracking-[0.2em] text-violet-600">
             {t('debutKicker')}
           </p>
           <h1 className="mt-2 text-center text-2xl font-extrabold">
