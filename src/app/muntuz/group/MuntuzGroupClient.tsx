@@ -13,7 +13,7 @@ import type { Lang } from './groupData';
 
 const SUNO_SAY_HI = 'https://suno.com/song/3abdeff9-b70e-43b3-afc8-bc59cf8a8ef0';
 // "Say Hi" — latest MV version lives on YouTube (replaces the old on-site
-// /muntuz/say-hi-mv.mp4 modal player).
+// on-site modal player; the mp4 was removed 2026-11-28).
 const YT_SAY_HI = 'https://www.youtube.com/watch?v=BZoXGhRmBQ0';
 // "Hello, Dream!" — third single. The MV lives on YouTube (no MP3 on the
 // site for this one); the thumbnail below is YouTube's own poster frame.
