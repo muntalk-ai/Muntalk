@@ -128,6 +128,20 @@ export default function MuntuzGroupClient() {
           </div>
         </section>
 
+        {/* MUNTUZ LOG teaser — members' everyday episodes, coming soon. */}
+        <section className="mt-8 rounded-3xl bg-violet-50 p-5 text-center ring-1 ring-violet-100">
+          <p className="text-lg font-extrabold text-violet-700">🎬 {t('logTitle')}</p>
+          <p className="mt-2 text-sm text-slate-600">{t('logBody')}</p>
+          <a
+            href="https://www.youtube.com/@muntuz_com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-3 inline-block rounded-full bg-violet-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-violet-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400"
+          >
+            {t('logBtn')}
+          </a>
+        </section>
+
         {/* Debut */}
         <section className="mt-12">
           <p className="text-center text-xs font-bold uppercase tracking-[0.2em] text-violet-600">
