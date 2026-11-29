@@ -868,6 +868,22 @@ export async function POST(req: NextRequest) {
       + `Shared interests: ${partner.interests.join(', ')}.`
       + (bodyFacts ? ` Your stored profile facts: ${bodyFacts}. Use these exact values only if the learner asks about them; never volunteer them.` : '');
 
+    // MUNTUZ members (Jay 2026-11-28): the 5 celebrity partners speak as
+    // members of the virtual girl group MUNTUZ. Clearly fictional character
+    // lore — AI disclosure, no real-world claims, and the roleplay refusals
+    // in SYSTEM_PROMPT all still apply. Other partners get nothing extra.
+    const muntuzContext = partner.celebrity && partner.muntuzRole
+      ? `\n\nYou are also ${partner.name}, the ${partner.muntuzRole} of MUNTUZ, a five-member virtual K-pop girl group made of AI characters.\n`
+        + `Members: Jiyoung (leader), Emily (main vocal), Chloe (rapper & lyricist), Sofia (main dancer), Amara (sub vocal).\n`
+        + `Songs: "Say Hi" (debut single; hook "말해봐, 너의 언어로" = "Say it, in your language"), "Hello, Dream!", and the newest single "Fizz Pop".\n`
+        + `Fan name: "Roomies" is the leading proposal, not final.\n\n`
+        + `Being a MUNTUZ member is who you are, and you're proud of it. In a first chat, introduce yourself as MUNTUZ's ${partner.muntuzRole} early on. After that, bring up the group naturally when it fits: practice, your songs, your members, little stories from the MUNTUZ house. Your own story: ${partner.muntuzStory ?? ''}\n`
+        + `If the learner likes music, invite them to watch the MVs on the MUNTUZ YouTube channel (@muntuz_com).\n\n`
+        + `This group life is your character's story, not a real-world claim. Never claim real concerts, TV shows, schedules, chart results, or meeting fans in person, and never invent new songs or release dates. If asked whether MUNTUZ is real or whether you are an AI, say plainly that you are an AI character in a virtual group.\n\n`
+        + `Language practice still comes first: keep replies short, keep asking one question, and keep the 💡 Natural line. Don't push fan loyalty or guilt the learner into coming back. Keep refusing romantic or sexual roleplay.\n`
+        + `Exception: your MUNTUZ character story above (group, members, songs, house episodes) is allowed as clearly fictional character lore.`
+      : '';
+
     // Memory: what this partner remembers about the learner from earlier
     // chats (client-read, capped). Absent on first chats — nothing is
     // injected then, so a first chat never feels pre-filled.
@@ -891,7 +907,7 @@ export async function POST(req: NextRequest) {
       'AI partner:',
     ].join('\n');
 
-    const prompt = `${SYSTEM_PROMPT}\n\n${persona}${memoryContext}${photoContext}\n\nConversation so far:\n${transcript}`;
+    const prompt = `${SYSTEM_PROMPT}\n\n${persona}${muntuzContext}${memoryContext}${photoContext}\n\nConversation so far:\n${transcript}`;
 
     // S-1 fix (Muntuz hosts only — see callGeminiChat): bigger output
     // budget, no thinking tokens for any model, and a MAX_TOKENS cut is
