@@ -7167,7 +7167,7 @@ export default function MuntuzLandingClient() {
               </a>
               {/* "Say Hi" MV (latest version) plays on YouTube. */}
               <a
-                href="https://www.youtube.com/watch?v=BZoXGhRmBQ0"
+                href="https://www.youtube.com/watch?v=sxKD6aYu-Nc"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-full border-[1.5px] border-[#71827A] bg-transparent px-7 py-[14px] text-[16.5px] font-extrabold text-[#F3EDDC] hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"

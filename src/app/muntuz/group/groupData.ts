@@ -56,7 +56,10 @@ export const GROUP_DICT: Record<Lang, Record<string, string>> = {
     "newSongMeta": "Five voices, one dream, in every language — a bright white studio and a bold street night in one video.",
     "watchHelloBtn": "▶ Watch the “Hello, Dream!” MV",
     "youtubeLink": "Watch on YouTube ↗",
-    "newSongBadge": "New single — “Hello, Dream!” is out!"
+    "newSongBadge": "New single — “Hello, Dream!” is out!",
+    "latestLabel": "Latest single",
+    "latestBadge": "New single — “Fizz Pop” is out!",
+    "discoTitle": "Discography"
   },
   "ko": {
     "debutKicker": "데뷔 · MUNTUZ",
@@ -105,7 +108,10 @@ export const GROUP_DICT: Record<Lang, Record<string, string>> = {
     "newSongMeta": "다섯 목소리, 하나의 꿈, 모든 언어로 — 밝은 화이트 스튜디오와 과감한 스트리트 나이트, 하나의 영상에.",
     "watchHelloBtn": "▶ “Hello, Dream!” 뮤직비디오 보기",
     "youtubeLink": "YouTube에서 보기 ↗",
-    "newSongBadge": "새 싱글 — “Hello, Dream!”이 나왔어요!"
+    "newSongBadge": "새 싱글 — “Hello, Dream!”이 나왔어요!",
+    "latestLabel": "최신 싱글",
+    "latestBadge": "새 싱글 — “Fizz Pop”이 나왔어요!",
+    "discoTitle": "디스코그래피"
   },
   "ja": {
     "debutKicker": "デビュー · MUNTUZ",
@@ -133,7 +139,11 @@ export const GROUP_DICT: Record<Lang, Record<string, string>> = {
     "groupCta": "無料で話し始める",
     "groupAiNote": "MUNTUZはAIキャラクターであり、実在の人物ではありません。",
     "watchMvBtn": "▶ 「Say Hi」MVを見る",
-    "sunoLink": "Sunoで聴く ↗"
+    "sunoLink": "Sunoで聴く ↗",
+    "latestLabel": "最新シングル",
+    "latestBadge": "ニューシングル「Fizz Pop」リリース！",
+    "discoTitle": "ディスコグラフィー",
+    "youtubeLink": "YouTubeで見る ↗"
   },
   "es": {
     "debutKicker": "El debut · MUNTUZ",
@@ -161,7 +171,11 @@ export const GROUP_DICT: Record<Lang, Record<string, string>> = {
     "groupCta": "Empieza a hablar — gratis",
     "groupAiNote": "MUNTUZ son personajes de IA, no personas reales.",
     "watchMvBtn": "▶ Ver el MV de “Say Hi”",
-    "sunoLink": "Escuchar en Suno ↗"
+    "sunoLink": "Escuchar en Suno ↗",
+    "latestLabel": "Último sencillo",
+    "latestBadge": "¡Nuevo sencillo — ya salió “Fizz Pop”!",
+    "discoTitle": "Discografía",
+    "youtubeLink": "Ver en YouTube ↗"
   },
   "fr": {
     "debutKicker": "Les débuts · MUNTUZ",
@@ -189,7 +203,11 @@ export const GROUP_DICT: Record<Lang, Record<string, string>> = {
     "groupCta": "Commencer à parler — gratuit",
     "groupAiNote": "MUNTUZ sont des personnages IA, pas de vraies personnes.",
     "watchMvBtn": "▶ Regarder le clip « Say Hi »",
-    "sunoLink": "Écouter sur Suno ↗"
+    "sunoLink": "Écouter sur Suno ↗",
+    "latestLabel": "Dernier single",
+    "latestBadge": "Nouveau single — « Fizz Pop » est sorti !",
+    "discoTitle": "Discographie",
+    "youtubeLink": "Regarder sur YouTube ↗"
   },
   "de": {
     "debutKicker": "Das Debüt · MUNTUZ",
@@ -217,7 +235,11 @@ export const GROUP_DICT: Record<Lang, Record<string, string>> = {
     "groupCta": "Kostenlos lossprechen",
     "groupAiNote": "MUNTUZ sind KI-Charaktere, keine echten Menschen.",
     "watchMvBtn": "▶ „Say Hi“-MV ansehen",
-    "sunoLink": "Auf Suno hören ↗"
+    "sunoLink": "Auf Suno hören ↗",
+    "latestLabel": "Neueste Single",
+    "latestBadge": "Neue Single — „Fizz Pop“ ist da!",
+    "discoTitle": "Diskografie",
+    "youtubeLink": "Auf YouTube ansehen ↗"
   },
   "pt": {
     "debutKicker": "A estreia · MUNTUZ",
@@ -245,7 +267,11 @@ export const GROUP_DICT: Record<Lang, Record<string, string>> = {
     "groupCta": "Comece a conversar — grátis",
     "groupAiNote": "MUNTUZ são personagens de IA, não pessoas reais.",
     "watchMvBtn": "▶ Assistir ao MV de “Say Hi”",
-    "sunoLink": "Ouvir no Suno ↗"
+    "sunoLink": "Ouvir no Suno ↗",
+    "latestLabel": "Último single",
+    "latestBadge": "Novo single — “Fizz Pop” já saiu!",
+    "discoTitle": "Discografia",
+    "youtubeLink": "Assistir no YouTube ↗"
   },
   "zh": {
     "debutKicker": "出道 · MUNTUZ",
@@ -273,7 +299,11 @@ export const GROUP_DICT: Record<Lang, Record<string, string>> = {
     "groupCta": "免费开始聊天",
     "groupAiNote": "MUNTUZ 是 AI 角色，不是真人。",
     "watchMvBtn": "▶ 观看《Say Hi》MV",
-    "sunoLink": "在 Suno 上收听 ↗"
+    "sunoLink": "在 Suno 上收听 ↗",
+    "latestLabel": "最新单曲",
+    "latestBadge": "新单曲《Fizz Pop》上线啦！",
+    "discoTitle": "作品集",
+    "youtubeLink": "在 YouTube 观看 ↗"
   },
   "it": {
     "debutKicker": "Il debutto · MUNTUZ",
@@ -301,7 +331,11 @@ export const GROUP_DICT: Record<Lang, Record<string, string>> = {
     "groupCta": "Inizia a parlare — gratis",
     "groupAiNote": "I MUNTUZ sono personaggi IA, non persone reali.",
     "watchMvBtn": "▶ Guarda il MV di “Say Hi”",
-    "sunoLink": "Ascolta su Suno ↗"
+    "sunoLink": "Ascolta su Suno ↗",
+    "latestLabel": "Ultimo singolo",
+    "latestBadge": "Nuovo singolo — “Fizz Pop” è uscito!",
+    "discoTitle": "Discografia",
+    "youtubeLink": "Guarda su YouTube ↗"
   },
   "vi": {
     "debutKicker": "Màn ra mắt · MUNTUZ",
@@ -329,7 +363,11 @@ export const GROUP_DICT: Record<Lang, Record<string, string>> = {
     "groupCta": "Bắt đầu trò chuyện — miễn phí",
     "groupAiNote": "MUNTUZ là nhân vật AI, không phải người thật.",
     "watchMvBtn": "▶ Xem MV “Say Hi”",
-    "sunoLink": "Nghe trên Suno ↗"
+    "sunoLink": "Nghe trên Suno ↗",
+    "latestLabel": "Đĩa đơn mới nhất",
+    "latestBadge": "Đĩa đơn mới — “Fizz Pop” đã ra mắt!",
+    "discoTitle": "Danh sách bài hát",
+    "youtubeLink": "Xem trên YouTube ↗"
   },
   "hi": {
     "debutKicker": "डेब्यू · MUNTUZ",
@@ -357,7 +395,11 @@ export const GROUP_DICT: Record<Lang, Record<string, string>> = {
     "groupCta": "बात शुरू करें — मुफ़्त",
     "groupAiNote": "MUNTUZ AI किरदार हैं, असली लोग नहीं।",
     "watchMvBtn": "▶ “Say Hi” MV देखें",
-    "sunoLink": "Suno पर सुनें ↗"
+    "sunoLink": "Suno पर सुनें ↗",
+    "latestLabel": "नवीनतम सिंगल",
+    "latestBadge": "नया सिंगल — “Fizz Pop” आ गया है!",
+    "discoTitle": "डिस्कोग्राफ़ी",
+    "youtubeLink": "YouTube पर देखें ↗"
   },
   "ar": {
     "debutKicker": "الظهور الأول · MUNTUZ",
@@ -385,7 +427,11 @@ export const GROUP_DICT: Record<Lang, Record<string, string>> = {
     "groupCta": "ابدأ التحدث — مجاناً",
     "groupAiNote": "MUNTUZ شخصيات ذكاء اصطناعي وليست أشخاصاً حقيقيين.",
     "watchMvBtn": "▶ شاهد فيديو «Say Hi»",
-    "sunoLink": "استمع على Suno ↗"
+    "sunoLink": "استمع على Suno ↗",
+    "latestLabel": "أحدث أغنية",
+    "latestBadge": "أغنية جديدة — «Fizz Pop» صدرت!",
+    "discoTitle": "الأغاني",
+    "youtubeLink": "شاهد على YouTube ↗"
   }
 };
 
