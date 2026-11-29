@@ -59,7 +59,10 @@ export const GROUP_DICT: Record<Lang, Record<string, string>> = {
     "newSongBadge": "New single — “Hello, Dream!” is out!",
     "latestLabel": "Latest single",
     "latestBadge": "New single — “Fizz Pop” is out!",
-    "discoTitle": "Discography"
+    "discoTitle": "Discography",
+    "logTitle": "Coming soon: MUNTUZ LOG",
+    "logBody": "Everyday episodes of the five members — life in the house, dance practice and the making of new songs. On YouTube @muntuz_com.",
+    "logBtn": "Subscribe on YouTube ↗"
   },
   "ko": {
     "debutKicker": "데뷔 · MUNTUZ",
@@ -111,7 +114,10 @@ export const GROUP_DICT: Record<Lang, Record<string, string>> = {
     "newSongBadge": "새 싱글 — “Hello, Dream!”이 나왔어요!",
     "latestLabel": "최신 싱글",
     "latestBadge": "새 싱글 — “Fizz Pop”이 나왔어요!",
-    "discoTitle": "디스코그래피"
+    "discoTitle": "디스코그래피",
+    "logTitle": "곧 공개: MUNTUZ LOG",
+    "logBody": "다섯 멤버의 일상 에피소드 — 숙소 생활, 안무 연습, 신곡 만드는 이야기. 유튜브 @muntuz_com에서 만나요.",
+    "logBtn": "유튜브 구독하기 ↗"
   },
   "ja": {
     "debutKicker": "デビュー · MUNTUZ",
