@@ -32,6 +32,8 @@ import { addDoc, collection, serverTimestamp } from 'firebase/firestore';
 import { signOut } from 'firebase/auth';
 import { auth, db } from '@/lib/firebase';
 import { useAuth } from '@/context/AuthContext';
+import { POLYZ_GROUP_PHOTO, POLYZ_MEMBERS, POLYZ_ROLES, POLYZ_SONGS, polyzWatch } from '@/app/polyz/polyzData';
+import { PolyzPhoto } from '@/app/polyz/PolyzPhoto';
 
 type Lang = 'en' | 'ko' | 'ja' | 'es' | 'fr' | 'de' | 'pt' | 'zh' | 'it' | 'vi' | 'hi' | 'ar' | 'ru' | 'uk' | 'pl' | 'nl' | 'sv' | 'nb' | 'da' | 'fi' | 'el' | 'cs' | 'sk' | 'hu' | 'ro' | 'bg' | 'hr' | 'sr' | 'sl' | 'lt' | 'lv' | 'et' | 'tr' | 'id' | 'ms' | 'th' | 'tl' | 'he' | 'fa' | 'ur' | 'bn' | 'ta' | 'te' | 'mr' | 'gu' | 'kn' | 'ml' | 'pa' | 'sw' | 'am' | 'yo' | 'ig' | 'ha' | 'zu' | 'xh' | 'af' | 'ga' | 'cy' | 'eu' | 'ca' | 'gl' | 'is' | 'mt' | 'sq' | 'mk' | 'bs' | 'be' | 'ka' | 'hy' | 'az' | 'kk' | 'uz' | 'ky' | 'tg' | 'mn' | 'my' | 'km' | 'lo' | 'ne' | 'si' | 'ps' | 'ku' | 'eo' | 'ht' | 'ny' | 'st' | 'sn' | 'so' | 'mg' | 'haw' | 'mi' | 'jv' | 'su' | 'ceb';
 // RTL UI languages among the 94: the Arabic-script ones. Kurdish 'ku' is
@@ -159,6 +161,14 @@ const DICT: Record<Lang, Record<string, string>> = {
     "groupWatch": "Watch the \"Say Hi\" MV",
     "groupPlay": "Play \"Say Hi\"",
     "groupPause": "Pause \"Say Hi\"",
+    // POLYZ card (brother group) — en + ko only; other languages fall back to English.
+    "polyzBadge": "New · Brother group",
+    "polyzTitle": "Meet POLYZ, MUNTUZ's brother group",
+    "polyzDesc": "Jiho, Ren, Leo, Kai and Ian are POLYZ — a five-member K-pop boy group of AI characters. The name is Polyglot + Z, and their debut single is \"Hello, World!\".",
+    "polyzCta": "Meet POLYZ",
+    "polyzWatch": "Watch the \"Hello, World!\" MV",
+    "polyzSoon": "\"Hello, World!\" MV coming soon",
+    "polyzAi": "POLYZ members are AI characters.",
     "roleJiyoung": "Leader",
     "roleEmily": "Main vocal",
     "roleChloe": "Rapper · Lyricist",
@@ -238,6 +248,13 @@ const DICT: Record<Lang, Record<string, string>> = {
     "groupWatch": "\"Say Hi\" MV 보기",
     "groupPlay": "\"Say Hi\" 재생",
     "groupPause": "\"Say Hi\" 일시정지",
+    "polyzBadge": "NEW · 형제 그룹",
+    "polyzTitle": "MUNTUZ의 형제 그룹, POLYZ",
+    "polyzDesc": "지호, 렌, 레오, 카이, 이안 — 다섯 AI 캐릭터로 이루어진 K팝 보이그룹 POLYZ예요. 그룹명은 Polyglot + Z, 데뷔곡은 \"Hello, World!\"예요.",
+    "polyzCta": "POLYZ 만나기",
+    "polyzWatch": "\"Hello, World!\" MV 보기",
+    "polyzSoon": "\"Hello, World!\" MV 곧 공개",
+    "polyzAi": "POLYZ 멤버는 AI 캐릭터예요.",
     "roleJiyoung": "리더",
     "roleEmily": "메인보컬",
     "roleChloe": "래퍼 · 작사가",
@@ -7202,6 +7219,86 @@ export default function MuntuzLandingClient({ partnerCount }: { partnerCount: nu
               onPause={() => setSongPlaying(false)}
               onEnded={() => setSongPlaying(false)}
             />
+          </div>
+
+          {/* POLYZ — MUNTUZ's brother group (data: src/app/polyz/polyzData.ts) */}
+          <div id="polyz" className="mt-5 overflow-hidden rounded-[32px] bg-[#0F1424] p-7 text-[#EEF2FA] shadow-xl sm:p-14">
+            <div className="grid gap-7 lg:grid-cols-[1fr_360px] lg:items-center">
+              <div>
+                <span className="inline-block rounded-full bg-[#2453D6] px-3.5 py-2 text-[13px] font-extrabold uppercase tracking-[0.06em] text-white">
+                  {t('polyzBadge')}
+                </span>
+                <div
+                  className="mt-3.5 text-[clamp(64px,12.5vw,148px)] font-extrabold leading-[0.95] tracking-[0.01em] text-[#7FC4F5]"
+                  style={{ fontFamily: DISPLAY_FONT }}
+                  aria-hidden="true"
+                >
+                  POLYZ
+                </div>
+                <h2
+                  className="mt-3 text-[clamp(30px,4.2vw,46px)] font-extrabold text-white"
+                  style={{ fontFamily: DISPLAY_FONT }}
+                >
+                  {t('polyzTitle')}
+                </h2>
+                <p className="mt-3 max-w-[760px] text-[18.5px] text-[#B9C3D8]">{t('polyzDesc')}</p>
+              </div>
+              <PolyzPhoto
+                src={POLYZ_GROUP_PHOTO}
+                alt="POLYZ — Ian, Kai, Jiho, Ren and Leo"
+                label="POLYZ"
+                colors={POLYZ_MEMBERS.map((m) => m.color)}
+                className="aspect-[4/5] w-full rounded-[22px] sm:aspect-[16/10] lg:aspect-[4/5]"
+                imgClassName="object-top"
+              />
+            </div>
+            <div className="mb-1.5 mt-7 grid grid-cols-5 gap-1.5 sm:gap-3">
+              {POLYZ_MEMBERS.map((m) => (
+                <figure key={m.id} className="m-0">
+                  <PolyzPhoto
+                    src={m.photo}
+                    alt={m.name}
+                    label={m.name[0]}
+                    color={m.color}
+                    className="h-[96px] w-full rounded-[16px] sm:h-[180px]"
+                    imgClassName="object-[center_25%]"
+                  />
+                  <figcaption className="px-0 pb-px pt-2 text-center text-sm font-extrabold text-white sm:text-base">
+                    {m.name}
+                    <small className="mt-0.5 block text-[9px] font-bold uppercase tracking-[0.05em] sm:text-xs" style={{ color: m.color }}>
+                      {(POLYZ_ROLES[lang === 'ko' ? 'ko' : 'en'])[m.roleKey]}
+                    </small>
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+            <div className="mt-[26px] flex flex-wrap items-center gap-3">
+              <a
+                href="/polyz"
+                className="inline-flex items-center gap-2 rounded-full bg-[#7FC4F5] px-7 py-[14px] text-[16.5px] font-extrabold text-[#0B1B33] hover:brightness-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+              >
+                {t('polyzCta')}
+                <span aria-hidden="true">→</span>
+              </a>
+              {POLYZ_SONGS[0]?.id ? (
+                <a
+                  href={polyzWatch(POLYZ_SONGS[0].id)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full border-[1.5px] border-[#4A5A80] bg-transparent px-7 py-[14px] text-[16.5px] font-extrabold text-white hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                >
+                  {t('polyzWatch')}
+                </a>
+              ) : (
+                <span
+                  aria-disabled="true"
+                  className="inline-flex cursor-default items-center gap-2 rounded-full border-[1.5px] border-[#2C3654] px-7 py-[14px] text-[16.5px] font-extrabold text-[#8D98B0]"
+                >
+                  {t('polyzSoon')}
+                </span>
+              )}
+            </div>
+            <p className="mt-4 text-[13px] font-bold text-[#8D98B0]">{t('polyzAi')}</p>
           </div>
         </div>
       </section>
