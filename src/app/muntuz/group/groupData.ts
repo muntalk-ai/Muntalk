@@ -62,7 +62,11 @@ export const GROUP_DICT: Record<Lang, Record<string, string>> = {
     "discoTitle": "Discography",
     "logTitle": "Coming soon: MUNTUZ LOG",
     "logBody": "Everyday episodes of the five members — life in the house, dance practice and the making of new songs. On YouTube @muntuz_com.",
-    "logBtn": "Subscribe on YouTube ↗"
+    "logBtn": "Subscribe on YouTube ↗",
+    "storyKicker": "MUNTUZ Story",
+    "story1Title": "MUNTUZ Story · EP.01 Home Sweet Debut",
+    "story1Text": "Day one in the MUNTUZ house — five members, one fridge with only water.",
+    "storyBtn": "Watch on YouTube ↗"
   },
   "ko": {
     "debutKicker": "데뷔 · MUNTUZ",
@@ -117,7 +121,11 @@ export const GROUP_DICT: Record<Lang, Record<string, string>> = {
     "discoTitle": "디스코그래피",
     "logTitle": "곧 공개: MUNTUZ LOG",
     "logBody": "다섯 멤버의 일상 에피소드 — 숙소 생활, 안무 연습, 신곡 만드는 이야기. 유튜브 @muntuz_com에서 만나요.",
-    "logBtn": "유튜브 구독하기 ↗"
+    "logBtn": "유튜브 구독하기 ↗",
+    "storyKicker": "MUNTUZ 스토리",
+    "story1Title": "MUNTUZ 스토리 · EP.01 Home Sweet Debut",
+    "story1Text": "MUNTUZ 숙소 첫날 — 다섯 멤버, 물만 있는 냉장고.",
+    "storyBtn": "유튜브에서 보기 ↗"
   },
   "ja": {
     "debutKicker": "デビュー · MUNTUZ",
