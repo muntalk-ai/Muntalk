@@ -31,6 +31,16 @@ const ytThumb = (id: string) => `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`
 const ytThumbFallback = (id: string) => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
 const YT_SAY_HI = ytWatch(SAY_HI_ID);
 
+// MUNTUZ Story — short story episodes on YouTube Shorts (@muntuz_com).
+// To add an episode: add ONE line at the top of STORIES (newest first)
+// and its title/text keys (storyNTitle / storyNText) to GROUP_DICT en
+// and ko (other languages fall back to English).
+type Story = { id: string; titleKey: string; textKey: string };
+const STORIES: Story[] = [
+  { id: 'zs1NdlhD69k', titleKey: 'story1Title', textKey: 'story1Text' },
+];
+const ytShort = (id: string) => `https://www.youtube.com/shorts/${id}`;
+
 function Thumb({ song, className }: { song: Song; className: string }) {
   return (
     <img
@@ -141,6 +151,41 @@ export default function MuntuzGroupClient() {
             {t('logBtn')}
           </a>
         </section>
+
+        {/* MUNTUZ Story — Shorts episodes, newest first. Hidden until a video exists. */}
+        {STORIES.length > 0 && (
+          <section className="mt-8">
+            <p className="text-center text-xs font-bold uppercase tracking-[0.2em] text-violet-600">{t('storyKicker')}</p>
+            <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
+              {STORIES.map((story) => (
+                <a
+                  key={story.id}
+                  href={ytShort(story.id)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-slate-100 hover:ring-violet-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500"
+                >
+                  <span className="relative block">
+                    <img
+                      src={ytThumbFallback(story.id)}
+                      alt={t(story.titleKey)}
+                      loading="lazy"
+                      className="aspect-[9/16] h-auto w-full object-cover"
+                    />
+                    <span className="absolute inset-0 flex items-center justify-center" aria-hidden="true">
+                      <span className="flex h-11 w-11 items-center justify-center rounded-full bg-black/60 text-white">▶</span>
+                    </span>
+                  </span>
+                  <span className="block p-3">
+                    <span className="block text-sm font-extrabold">{t(story.titleKey)}</span>
+                    <span className="mt-1 block text-xs text-slate-600">{t(story.textKey)}</span>
+                    <span className="mt-2 block text-xs font-bold text-violet-700">{t('storyBtn')}</span>
+                  </span>
+                </a>
+              ))}
+            </div>
+          </section>
+        )}
 
         {/* Debut */}
         <section className="mt-12">
