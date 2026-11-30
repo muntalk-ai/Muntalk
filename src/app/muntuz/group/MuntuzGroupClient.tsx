@@ -39,6 +39,7 @@ const YT_SAY_HI = ytWatch(SAY_HI_ID);
 // letterbox); falls back to the YouTube thumbnail when omitted.
 type Story = { id: string; titleKey: string; textKey: string; thumb?: string };
 const STORIES: Story[] = [
+  { id: 'dNBGdaKK9v0', titleKey: 'story2Title', textKey: 'story2Text', thumb: '/muntuz/story-ep02-thumb.webp' },
   { id: 'zs1NdlhD69k', titleKey: 'story1Title', textKey: 'story1Text', thumb: '/muntuz/story-ep01-thumb.webp' },
 ];
 const ytShort = (id: string) => `https://www.youtube.com/shorts/${id}`;
