@@ -87,7 +87,7 @@ const REEL_HERO: Record<string, { headline: string; desc: string; cta: string }>
   },
 };
 
-export default function LevelHub() {
+export default function LevelHub({ aiPartnerCount }: { aiPartnerCount: number }) {
   const brand = useBrand();
   // Decided after mount so the card never flashes on the muntuz.com host.
   const [onMuntalkHost, setOnMuntalkHost] = useState(false);
@@ -1338,7 +1338,7 @@ export default function LevelHub() {
             <div style={{ ...styles.mtHead, marginBottom: 0 }}>
               <div>
                 <div style={styles.mtTitle}>Chat with AI friends</div>
-                <div style={styles.mtDesc}>Practice any language with 50 AI partners on Muntuz — free, same login.</div>
+                <div style={styles.mtDesc}>Practice any language with {aiPartnerCount} AI partners on Muntuz — free, same login.</div>
               </div>
               <a href={MUNTUZ_CARD_URL} style={{ ...styles.mtStart, textDecoration: 'none', display: 'inline-block' }}>
                 Open Muntuz

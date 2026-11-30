@@ -1,9 +1,12 @@
 import type { Metadata } from 'next';
+import { AI_PARTNER_COUNT } from '@/lib/exchangeAiPartners';
+
+const OTHER_COUNT = AI_PARTNER_COUNT - 5;
 
 export const metadata: Metadata = {
   title: 'Partners — Muntuz',
   description:
-    'Meet the 50 AI partners of Muntuz — starting with the five house friends: Emily, Jiyoung, Chloe, Sofia and Amara.',
+    `Meet the ${AI_PARTNER_COUNT} AI partners of Muntuz — starting with the five house friends: Emily, Jiyoung, Chloe, Sofia and Amara.`,
 };
 
 const HOUSE_FRIENDS = [
@@ -61,8 +64,8 @@ export default function PartnersPage() {
         <h1 style={s.h1}>Partners</h1>
         <p style={s.lead}>
           Five friends, five personalities — all of them speak every language.
-          Muntuz has 50 AI partners in total. Start with the five house friends below;
-          meet all 50 partners in /exchange.
+          Muntuz has {AI_PARTNER_COUNT} AI partners in total. Start with the five house friends below;
+          meet all {AI_PARTNER_COUNT} partners in /exchange.
         </p>
 
         <h2 style={s.h2}>The five house friends</h2>
@@ -89,9 +92,9 @@ export default function PartnersPage() {
         </div>
 
         <div style={s.more}>
-          <div style={s.moreTitle}>45 more AI friends</div>
+          <div style={s.moreTitle}>{OTHER_COUNT} more AI friends</div>
           <p style={s.p}>
-            The other 45 partners are already waiting in /exchange — meet all 50 there.
+            The other {OTHER_COUNT} partners are already waiting in /exchange — meet all {AI_PARTNER_COUNT} there.
             Every partner is an AI friend: always patient, never judgmental, and ready to chat
             whenever you are.
           </p>

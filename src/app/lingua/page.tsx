@@ -1,6 +1,6 @@
-﻿'use client';
 import { Suspense } from 'react';
 import LevelHub from '@/components/LevelHub';
+import { AI_PARTNER_COUNT } from '@/lib/exchangeAiPartners';
 import RouteSkeleton from '@/components/RouteSkeleton';
 
 export default function LinguaPage() {
@@ -10,7 +10,7 @@ export default function LinguaPage() {
   // 그리고 실제 콘텐츠가 준비되면 교체한다.
   return (
     <Suspense fallback={<RouteSkeleton variant="levels" />}>
-      <LevelHub />
+      <LevelHub aiPartnerCount={AI_PARTNER_COUNT} />
     </Suspense>
   );
 }
