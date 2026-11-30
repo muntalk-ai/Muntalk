@@ -35,7 +35,7 @@ export const POLYZ_MEMBERS: PolyzMember[] = [
 // Newest first. Empty id = MV not uploaded yet (button disabled).
 export type PolyzSong = { id: string; title: string };
 export const POLYZ_SONGS: PolyzSong[] = [
-  { id: '', title: 'Hello, World!' },
+  { id: 'XaRZN8YAgTo', title: 'Hello, World!' },
 ];
 
 export const polyzWatch = (id: string) => `https://www.youtube.com/watch?v=${id}`;
