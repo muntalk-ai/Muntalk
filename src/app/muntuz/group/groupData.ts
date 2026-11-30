@@ -66,6 +66,8 @@ export const GROUP_DICT: Record<Lang, Record<string, string>> = {
     "storyKicker": "MUNTUZ Story",
     "story1Title": "MUNTUZ Story · EP.01 Home Sweet Debut",
     "story1Text": "Day one in the MUNTUZ house — five members, one fridge with only water.",
+    "story2Title": "MUNTUZ Story · EP.02 First Stage Rescue",
+    "story2Text": "Two minutes to their first stage — and Sofia's pants rip. Chloe grabs the scissors.",
     "storyBtn": "Watch on YouTube ↗"
   },
   "ko": {
@@ -125,6 +127,8 @@ export const GROUP_DICT: Record<Lang, Record<string, string>> = {
     "storyKicker": "MUNTUZ 스토리",
     "story1Title": "MUNTUZ 스토리 · EP.01 Home Sweet Debut",
     "story1Text": "MUNTUZ 숙소 첫날 — 다섯 멤버, 물만 있는 냉장고.",
+    "story2Title": "MUNTUZ 스토리 · EP.02 First Stage Rescue",
+    "story2Text": "첫 무대 2분 전, 소피아의 바지가 찢어졌다 — 클로이가 가위를 든다.",
     "storyBtn": "유튜브에서 보기 ↗"
   },
   "ja": {
