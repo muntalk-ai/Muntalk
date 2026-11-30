@@ -74,7 +74,7 @@ export default function HowItWorksPage() {
           <div style={s.ctaTitle}>Your first conversation is one tap away.</div>
           <p style={s.ctaSub}>
             Pick a language, pick a friend, say hi. You can start chatting as a guest —
-            your first 5 minutes are free, then sign in to keep going.
+            your first 3 minutes are free, then sign in to keep going.
           </p>
           <a href="/exchange" style={s.ctaButton}>Start chatting</a>
         </div>

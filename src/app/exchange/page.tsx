@@ -2,6 +2,7 @@
 
 import { Fragment, useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
+import { stashNextPath } from '@/lib/returnUrl';
 import Image from 'next/image';
 import { addDoc, collection, doc, getDoc, getDocs, limit, onSnapshot, orderBy, query, serverTimestamp, setDoc, updateDoc, where } from 'firebase/firestore';
 import { signOut } from 'firebase/auth';
@@ -795,7 +796,7 @@ export default function ExchangePage() {
   // signing in on this device restarts them.
   const serverMsgUnsubsRef = useRef<Map<string, () => void>>(new Map());
   const serverSubsUidRef = useRef<string | null>(null);
-  // Guest trial (5 minutes, no sign-in — see requireChatAccess).
+  // Guest trial (3 minutes, no sign-in — see requireChatAccess).
   const [guestTrial, setGuestTrial] = useState<GuestTrial | null>(null);
   const [trialLeftMs, setTrialLeftMs] = useState<number | null>(null);
   const [showTrialExpired, setShowTrialExpired] = useState(false);
@@ -919,7 +920,7 @@ export default function ExchangePage() {
   const [nativeLang, setNativeLang] = useState(() => {
     try {
       const map: Record<string, string> = { en: 'English', ko: 'Korean', es: 'Spanish', ja: 'Japanese', pt: 'Portuguese' };
-      return map[localStorage.getItem('mt_ui_lang') || ''] || 'English';
+      return map[localStorage.getItem('mt_ui_lang_v2') || ''] || 'English';
     } catch { return 'English'; }
   });
   // QA 11-16 Muntuz D19: 게스트 첫 인사는 홈페이지 연습 언어 선택
@@ -1640,17 +1641,17 @@ export default function ExchangePage() {
     }
   };
 
-  // ── Guest trial (5 minutes, no sign-in) ──────────────────────────
-  // A first-time visitor can chat with an AI partner for 5 minutes
+  // ── Guest trial (3 minutes, no sign-in) ──────────────────────────
+  // A first-time visitor can chat with an AI partner for 3 minutes
   // from their first guest message. After that, sign-in is required
   // to keep chatting (the free tier continues after sign-up).
   // Anti-repeat is soft on purpose: the trial record lives in
   // localStorage keyed by a stable device id, and the server enforces
-  // the same 5-minute window per device id (Firestore `guest_trials`).
+  // the same 3-minute window per device id (Firestore `guest_trials`).
   // IP is NOT used as an identity — it only feeds the existing
   // per-IP rate limits, because carrier NAT shares IPs across people
   // and mobile IPs rotate.
-  const GUEST_TRIAL_MS = 5 * 60 * 1000;
+  const GUEST_TRIAL_MS = 3 * 60 * 1000;
   const GUEST_TRIAL_KEY = 'muntuz_guest_trial';
   const TRIAL_EXPIRED_DISMISSED_KEY = 'muntuz_trial_expired_dismissed_v1';
   const DEVICE_ID_KEY = 'muntuz_device_id';
@@ -1768,13 +1769,29 @@ export default function ExchangePage() {
     return next;
   }
 
-  // Chat access: signed-in users always pass. Guests get one 5-minute
+  // Signed-in users without an Exchange profile must fill the required
+  // basics (/exchange/setup) before entering or sending in a chat.
+  // The current path is stashed so setup returns to the same chat.
+  const goToProfileSetup = () => {
+    try { stashNextPath(window.location.pathname + window.location.search); } catch {}
+    router.push('/exchange/setup');
+  };
+
+  // Chat access: signed-in users with a profile pass (no profile → setup). Guests get one 3-minute
   // trial from their first guest message; after it expires they are
   // sent to sign-up (the free tier continues after sign-up). Returns
   // true when the caller may proceed. Opening a chat does not start
   // the trial — only the first guest message does.
   const requireChatAccess = (): boolean => {
-    if (user) return true;
+    if (user) {
+      // Signed-in but no Exchange profile yet: the 7 required basics come
+      // first. Send them to setup; setup returns here after saving.
+      if (profileLoaded && profileExists === false) {
+        goToProfileSetup();
+        return false;
+      }
+      return true;
+    }
     const now = Date.now();
     const existing = guestTrial ?? readGuestTrial();
     if (existing && now - existing.startedAt < GUEST_TRIAL_MS) return true;
@@ -1782,7 +1799,7 @@ export default function ExchangePage() {
       // Trial used up. If the prompt was already dismissed for this
       // trial, do not re-open it — a toast is the only feedback.
       if (trialExpiredDismissed()) {
-        showToast('Your 5-minute free trial ended — sign up to keep chatting.');
+        showToast('Your 3-minute free trial ended — sign up to keep chatting.');
       } else {
         setShowTrialExpired(true);
       }
@@ -2195,6 +2212,14 @@ const doSayHello = (p: { id: string; name: string; flag: string }) => {
     return () => window.clearInterval(iv);
     // eslint-disable-next-line react-hooks/exhaustive-deps — tick on trial/user/chat/auth change only.
   }, [user, guestTrial, activeChatId, authLoading]);
+
+  // Entering a chat (activeChatId set, e.g. from the landing page's
+  // partner pick) as a signed-in user without a profile → setup first.
+  useEffect(() => {
+    if (authLoading || !user || !profileLoaded) return;
+    if (profileExists === false && activeChatId) goToProfileSetup();
+    // eslint-disable-next-line react-hooks/exhaustive-deps — run on auth/profile/chat change only.
+  }, [user, authLoading, profileLoaded, profileExists, activeChatId]);
 
   // Signed-in users never see the trial-ended prompt: close one that
   // opened before auth resolved (e.g. a stale expired guest trial on
@@ -3043,7 +3068,7 @@ const doSayHello = (p: { id: string; name: string; flag: string }) => {
                   </p>
                   {!user && !authLoading && (
                     <p className="mt-2 text-sm font-semibold text-violet-700">
-                      No sign-in needed to try — chat free for 5 minutes, then sign up to keep going free.
+                      No sign-in needed to try — chat free for 3 minutes, then sign up to keep going free.
                     </p>
                   )}
                   <div className="mt-4 grid grid-cols-[minmax(0,1fr)] gap-4 sm:grid-cols-2">
@@ -3525,7 +3550,7 @@ const doSayHello = (p: { id: string; name: string; flag: string }) => {
                     <div className="border-b border-amber-100 bg-amber-50 px-3 py-1.5 text-xs font-bold text-amber-800">
                       {guestTrial && trialLeftMs !== null && trialLeftMs > 0
                         ? `⏱️ Free trial ${Math.floor(trialLeftMs / 60000)}:${String(Math.floor((trialLeftMs % 60000) / 1000)).padStart(2, '0')} left — sign up to keep chatting free.`
-                        : '💬 Try free for 5 minutes, no sign-in — the trial starts with your first message.'}
+                        : '💬 Try free for 3 minutes, no sign-in — the trial starts with your first message.'}
                     </div>
                   )}
                   <div className="flex flex-col gap-2 p-3">
@@ -3745,7 +3770,7 @@ const doSayHello = (p: { id: string; name: string; flag: string }) => {
               }}
             >
               <div className="w-full max-w-sm rounded-3xl bg-white p-5 shadow-xl">
-                <h3 className="text-lg font-extrabold">Your 5-minute free trial ended</h3>
+                <h3 className="text-lg font-extrabold">Your 3-minute free trial ended</h3>
                 <p className="mt-2 text-sm leading-relaxed text-slate-600">
                   Sign up to keep chatting — it is free, and this conversation picks up where it left off.
                 </p>

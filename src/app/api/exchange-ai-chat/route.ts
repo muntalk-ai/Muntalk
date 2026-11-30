@@ -74,7 +74,7 @@ import { recordAiChatStat } from '@/lib/exchangeAiStats';
 //   capped at 300 output tokens, facts capped at 10 lines per partner
 // - session reviews: 10 calls per minute per signed-in user; review call
 //   capped at 250 output tokens, at most 3 mistakes + 5 vocab words
-// - guest trial: a signed-out visitor gets 5 minutes of AI chat from
+// - guest trial: a signed-out visitor gets 3 minutes of AI chat from
 //   their first guest message, keyed by a stable device id the client
 //   sends (localStorage). The record lives in Firestore `guest_trials`
 //   (admin SDK — no rules change). After the window the guest gets 403
@@ -101,8 +101,8 @@ function isMuntuzHost(req: NextRequest): boolean {
   return hostname === 'muntuz.com' || hostname === 'www.muntuz.com';
 }
 
-// Guest trial: 5 minutes from the first guest message, per device id.
-const GUEST_TRIAL_MS = 5 * 60 * 1000;
+// Guest trial: 3 minutes from the first guest message, per device id.
+const GUEST_TRIAL_MS = 3 * 60 * 1000;
 const GUEST_TRIALS_COLLECTION = 'guest_trials';
 
 const SYSTEM_PROMPT = `You are an AI language practice partner, never claim to be human. \
@@ -805,7 +805,7 @@ export async function POST(req: NextRequest) {
     // Q7 / M-4 (Muntuz host only): 하루 새로 시작하는 채팅 수 상한.
     // 클라이언트는 새 채팅의 첫 메시지에만 newChat: true를 보낸다.
     // 이미 시작한 대화의 메시지는 세지 않는다 (ongoing chats are
-    // unlimited). 게스트는 5분 체험이 게이트이므로 적용하지 않는다.
+    // unlimited). 게스트는 3분 체험이 게이트이므로 적용하지 않는다.
     // 200회/일 메시지 상한은 비용 가드로 그대로 유지된다.
     if (body.newChat === true && id && isMuntuzHost(req) && !isAdminEmail(id.email)) {
       const newChatMax = await getNewChatDailyMax(id.uid);
@@ -820,7 +820,7 @@ export async function POST(req: NextRequest) {
     }
 
     // Guest trial: signed-in users skip this. A guest's first chat call
-    // creates the trial record; later calls check the 5-minute window.
+    // creates the trial record; later calls check the 3-minute window.
     // A guest who cleared localStorage gets a new device id, but the
     // per-IP daily cap (60/day) still bounds total guest usage — the
     // trial is a conversion nudge, not a perfect lock.
