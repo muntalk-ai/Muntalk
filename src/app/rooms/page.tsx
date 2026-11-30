@@ -30,7 +30,7 @@ export default function RoomsPage() {
             your life first, like a real friend would.
           </p>
           <p style={s.p}>
-            You can start as a guest: your first 5 minutes are free, then sign in to keep going.
+            You can start as a guest: your first 3 minutes are free, then sign in to keep going.
           </p>
           <a href="/exchange" style={s.button}>Open AI Rooms</a>
         </div>
