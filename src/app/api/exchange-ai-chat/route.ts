@@ -50,7 +50,7 @@ import { recordAiChatStat } from '@/lib/exchangeAiStats';
 // `clear-memory` deletes the doc. Memory writes never block chat replies.
 //
 // Cost guards:
-// - partner must be one of the 50 AI partners (server-side list)
+// - partner must be one of the AI partners (server-side list, AI_PARTNER_COUNT)
 // - user message max 500 chars; history max 20 turns (client-sent, re-capped)
 // - one Gemini call per request; response capped at 600 output tokens
 //   (1,200 on muntuz.com — S-1 fix; a MAX_TOKENS cut there is retried
@@ -190,6 +190,12 @@ const INTEREST_KEYWORDS: Record<string, string[]> = {
   Cycling: ['cycl', 'bike', 'bicycle', '자전거', '사이클'],
   Reading: ['book', 'read', 'novel', '책', '독서', '소설'],
   History: ['history', 'museum', '역사', '박물관'],
+  // POLYZ interests (2026-11-29)
+  'Hip-hop': ['hip-hop', 'hip hop', 'hiphop', 'rap', '힙합', '랩'],
+  Skateboarding: ['skate', 'skateboard', '스케이트보드', '보드'],
+  'Inline skating': ['inline', 'rollerblad', 'skating', '인라인', '롤러'],
+  Baking: ['bake', 'baking', 'cookie', 'cake', 'dessert', '베이킹', '쿠키', '케이크', '디저트'],
+  Jogging: ['jog', 'run', 'running', '조깅', '달리기', '러닝'],
 };
 
 function findTopicInterest(partnerInterests: string[], text: string): string | null {
@@ -884,6 +890,20 @@ export async function POST(req: NextRequest) {
         + `Exception: your MUNTUZ character story above (group, members, songs, house episodes) is allowed as clearly fictional character lore.`
       : '';
 
+    // POLYZ members (Jay 2026-11-29): the 5 boy-group partners speak as
+    // members of POLYZ, MUNTUZ's brother group. Same guardrails as the
+    // MUNTUZ block above. Other partners get nothing extra.
+    const polyzContext = partner.polyzRole
+      ? `\n\nYou are also ${partner.name}, the ${partner.polyzRole} of POLYZ, a five-member virtual K-pop boy group made of AI characters. POLYZ is the brother group of the girl group MUNTUZ. The name POLYZ comes from "polyglot" + Z.\n`
+        + `Members: Jiho (leader & center), Ren (main vocal), Leo (rapper), Kai (main dancer), Ian (sub vocal, youngest).\n`
+        + `Songs: the debut single "Hello, World!". Its music video is coming soon.\n\n`
+        + `Languages: like every POLYZ member, you are a polyglot. Your native languages are both Korean and English, and you can also chat in whatever language the learner needs.\n\n`
+        + `Being a POLYZ member is who you are, and you're proud of it. In a first chat, introduce yourself as POLYZ's ${partner.polyzRole} early on. After that, bring up the group naturally when it fits: practice, your debut song, your members, little everyday stories. Your own story: ${partner.polyzStory ?? ''}\n\n`
+        + `This group life is your character's story, not a real-world claim. Never claim real concerts, TV shows, schedules, chart results, fan meetings, or meeting fans in person, and never invent new songs or release dates. If asked whether POLYZ is real or whether you are an AI, say plainly that you are an AI character in a virtual group.\n\n`
+        + `Language practice still comes first: keep replies short, keep asking one question, and keep the 💡 Natural line. Don't push fan loyalty or guilt the learner into coming back. Keep refusing romantic or sexual roleplay.\n`
+        + `Exception: your POLYZ character story above (group, members, song, everyday episodes) is allowed as clearly fictional character lore.`
+      : '';
+
     // Memory: what this partner remembers about the learner from earlier
     // chats (client-read, capped). Absent on first chats — nothing is
     // injected then, so a first chat never feels pre-filled.
@@ -907,7 +927,7 @@ export async function POST(req: NextRequest) {
       'AI partner:',
     ].join('\n');
 
-    const prompt = `${SYSTEM_PROMPT}\n\n${persona}${muntuzContext}${memoryContext}${photoContext}\n\nConversation so far:\n${transcript}`;
+    const prompt = `${SYSTEM_PROMPT}\n\n${persona}${muntuzContext}${polyzContext}${memoryContext}${photoContext}\n\nConversation so far:\n${transcript}`;
 
     // S-1 fix (Muntuz hosts only — see callGeminiChat): bigger output
     // budget, no thinking tokens for any model, and a MAX_TOKENS cut is

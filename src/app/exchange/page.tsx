@@ -566,7 +566,20 @@ const MUNTUZ_NAME: Record<string, (name: string) => string> = {
   Portuguese: (name) => `${name}, do grupo feminino de K-pop MUNTUZ`,
 };
 
+// POLYZ members (Jay 2026-11-29): same pattern for the boy group.
+const POLYZ_NAME: Record<string, (name: string) => string> = {
+  English: (name) => `${name} from the K-pop boy group POLYZ`,
+  Korean: (name) => `K팝 보이그룹 POLYZ의 ${name}`,
+  Spanish: (name) => `${name}, del grupo masculino de K-pop POLYZ`,
+  Japanese: (name) => `K-POPボーイズグループPOLYZの${name}`,
+  Portuguese: (name) => `${name}, do grupo masculino de K-pop POLYZ`,
+};
+
 function greetName(p: AiPartner, lang: string): string {
+  if (p.polyzRole) {
+    const fmtP = POLYZ_NAME[lang] ?? POLYZ_NAME.English;
+    return fmtP(p.name);
+  }
   if (!p.muntuzRole) return p.name;
   const fmt = MUNTUZ_NAME[lang] ?? MUNTUZ_NAME.English;
   return fmt(p.name);
