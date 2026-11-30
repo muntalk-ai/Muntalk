@@ -34,10 +34,12 @@ const YT_SAY_HI = ytWatch(SAY_HI_ID);
 // MUNTUZ Story — short story episodes on YouTube Shorts (@muntuz_com).
 // To add an episode: add ONE line at the top of STORIES (newest first)
 // and its title/text keys (storyNTitle / storyNText) to GROUP_DICT en
-// and ko (other languages fall back to English).
-type Story = { id: string; titleKey: string; textKey: string };
+// and ko (other languages fall back to English). Optional `thumb`: a sharp
+// 9:16 still in /public/muntuz (YouTube's Shorts thumbnail is blurred
+// letterbox); falls back to the YouTube thumbnail when omitted.
+type Story = { id: string; titleKey: string; textKey: string; thumb?: string };
 const STORIES: Story[] = [
-  { id: 'zs1NdlhD69k', titleKey: 'story1Title', textKey: 'story1Text' },
+  { id: 'zs1NdlhD69k', titleKey: 'story1Title', textKey: 'story1Text', thumb: '/muntuz/story-ep01-thumb.webp' },
 ];
 const ytShort = (id: string) => `https://www.youtube.com/shorts/${id}`;
 
@@ -167,7 +169,7 @@ export default function MuntuzGroupClient() {
                 >
                   <span className="relative block">
                     <img
-                      src={ytThumbFallback(story.id)}
+                      src={story.thumb ?? ytThumbFallback(story.id)}
                       alt={t(story.titleKey)}
                       loading="lazy"
                       className="aspect-[9/16] h-auto w-full object-cover"
