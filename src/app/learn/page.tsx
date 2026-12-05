@@ -72,6 +72,14 @@ const KO_ARTICLES = [
   { slug: "a-pair-of-shoes-not-a-shoes", wrong: "I bought a shoes", right: "I bought a pair of shoes", desc: "신발 한 켤레 영어로" },
   { slug: "pc-bang-vs-internet-cafe", wrong: "I am going to PC bang", right: "I am going to an internet café", desc: "피시방 영어로" },
   { slug: "mart-vs-supermarket", wrong: "I will go to the mart", right: "I will go to the supermarket", desc: "마트 영어로" },
+  { slug: "do-you-have-time-not-do-you-have-a-time", wrong: "Do you have a time?", right: "Do you have time?", desc: "시간 있어요? 영어로" },
+  { slug: "long-time-no-see-not-long-time-no-see-you", wrong: "Long time no see you", right: "Long time no see", desc: "오랜만이에요 영어로" },
+  { slug: "know-how-to-swim-not-know-to-swim", wrong: "I know to swim", right: "I know how to swim", desc: "수영할 줄 알아요 영어로" },
+  { slug: "angry-with-you-not-angry-to-you", wrong: "I am angry to you", right: "I am angry with you", desc: "너한테 화났어 영어로" },
+  { slug: "how-old-are-you-not-what-is-your-age", wrong: "What is your age?", right: "How old are you?", desc: "몇 살이에요? 영어로" },
+  { slug: "majoring-in-english-not-majoring-english", wrong: "I am majoring English", right: "I am majoring in English", desc: "전공이 뭐예요? 영어로" },
+  { slug: "in-trouble-not-in-a-trouble", wrong: "I am in a trouble", right: "I am in trouble", desc: "곤란해요 영어로" },
+  { slug: "prepone-move-the-meeting-earlier", wrong: "Can we prepone the meeting?", right: "Can we move the meeting earlier?", desc: "prepone meaning — 국제 이메일에서는?" },
 ];
 
 const EN_ARTICLES = [

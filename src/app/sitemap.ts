@@ -97,6 +97,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: '/learn/a-pair-of-shoes-not-a-shoes', priority: 0.7, changeFrequency: 'monthly' },
     { path: '/learn/pc-bang-vs-internet-cafe', priority: 0.7, changeFrequency: 'monthly' },
     { path: '/learn/mart-vs-supermarket', priority: 0.7, changeFrequency: 'monthly' },
+    // /learn +8 from daily drafts (2026-12-05).
+    { path: '/learn/do-you-have-time-not-do-you-have-a-time', priority: 0.7, changeFrequency: 'monthly' },
+    { path: '/learn/long-time-no-see-not-long-time-no-see-you', priority: 0.7, changeFrequency: 'monthly' },
+    { path: '/learn/know-how-to-swim-not-know-to-swim', priority: 0.7, changeFrequency: 'monthly' },
+    { path: '/learn/angry-with-you-not-angry-to-you', priority: 0.7, changeFrequency: 'monthly' },
+    { path: '/learn/how-old-are-you-not-what-is-your-age', priority: 0.7, changeFrequency: 'monthly' },
+    { path: '/learn/majoring-in-english-not-majoring-english', priority: 0.7, changeFrequency: 'monthly' },
+    { path: '/learn/in-trouble-not-in-a-trouble', priority: 0.7, changeFrequency: 'monthly' },
+    { path: '/learn/prepone-move-the-meeting-earlier', priority: 0.7, changeFrequency: 'monthly' },
     // Text Adventure + Konglish ER: /watch hub with two tabs (2026-11-06).
     // /konglish redirects to /watch?tab=konglish, so it is not listed
     // separately — a redirect URL does not belong in the sitemap.
