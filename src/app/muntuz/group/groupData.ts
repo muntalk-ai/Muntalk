@@ -58,7 +58,7 @@ export const GROUP_DICT: Record<Lang, Record<string, string>> = {
     "youtubeLink": "Watch on YouTube ↗",
     "newSongBadge": "New single — “Hello, Dream!” is out!",
     "latestLabel": "Latest single",
-    "latestBadge": "New single — “{title}” is out!",
+    "latestBadge": "New MV — “{title}” is out!",
     "discoTitle": "Discography",
     "logTitle": "Coming soon: MUNTUZ LOG",
     "logBody": "Everyday episodes of the five members — life in the house, dance practice and the making of new songs. On YouTube @muntuz_com.",
@@ -119,7 +119,7 @@ export const GROUP_DICT: Record<Lang, Record<string, string>> = {
     "youtubeLink": "YouTube에서 보기 ↗",
     "newSongBadge": "새 싱글 — “Hello, Dream!”이 나왔어요!",
     "latestLabel": "최신 싱글",
-    "latestBadge": "새 싱글 — “{title}”이 나왔어요!",
+    "latestBadge": "새 MV — “{title}” 공개!",
     "discoTitle": "디스코그래피",
     "logTitle": "곧 공개: MUNTUZ LOG",
     "logBody": "다섯 멤버의 일상 에피소드 — 숙소 생활, 안무 연습, 신곡 만드는 이야기. 유튜브 @muntuz_com에서 만나요.",
@@ -159,7 +159,7 @@ export const GROUP_DICT: Record<Lang, Record<string, string>> = {
     "watchMvBtn": "▶ 「Say Hi」MVを見る",
     "sunoLink": "Sunoで聴く ↗",
     "latestLabel": "最新シングル",
-    "latestBadge": "ニューシングル「{title}」リリース！",
+    "latestBadge": "新MV「{title}」公開！",
     "discoTitle": "ディスコグラフィー",
     "youtubeLink": "YouTubeで見る ↗"
   },
@@ -191,7 +191,7 @@ export const GROUP_DICT: Record<Lang, Record<string, string>> = {
     "watchMvBtn": "▶ Ver el MV de “Say Hi”",
     "sunoLink": "Escuchar en Suno ↗",
     "latestLabel": "Último sencillo",
-    "latestBadge": "¡Nuevo sencillo — ya salió “{title}”!",
+    "latestBadge": "¡Nuevo MV — ya salió “{title}”!",
     "discoTitle": "Discografía",
     "youtubeLink": "Ver en YouTube ↗"
   },
@@ -223,7 +223,7 @@ export const GROUP_DICT: Record<Lang, Record<string, string>> = {
     "watchMvBtn": "▶ Regarder le clip « Say Hi »",
     "sunoLink": "Écouter sur Suno ↗",
     "latestLabel": "Dernier single",
-    "latestBadge": "Nouveau single — « {title} » est sorti !",
+    "latestBadge": "Nouveau clip — « {title} » est sorti !",
     "discoTitle": "Discographie",
     "youtubeLink": "Regarder sur YouTube ↗"
   },
@@ -255,7 +255,7 @@ export const GROUP_DICT: Record<Lang, Record<string, string>> = {
     "watchMvBtn": "▶ „Say Hi“-MV ansehen",
     "sunoLink": "Auf Suno hören ↗",
     "latestLabel": "Neueste Single",
-    "latestBadge": "Neue Single — „{title}“ ist da!",
+    "latestBadge": "Neues MV — „{title}“ ist da!",
     "discoTitle": "Diskografie",
     "youtubeLink": "Auf YouTube ansehen ↗"
   },
@@ -287,7 +287,7 @@ export const GROUP_DICT: Record<Lang, Record<string, string>> = {
     "watchMvBtn": "▶ Assistir ao MV de “Say Hi”",
     "sunoLink": "Ouvir no Suno ↗",
     "latestLabel": "Último single",
-    "latestBadge": "Novo single — “{title}” já saiu!",
+    "latestBadge": "Novo MV — “{title}” já saiu!",
     "discoTitle": "Discografia",
     "youtubeLink": "Assistir no YouTube ↗"
   },
@@ -319,7 +319,7 @@ export const GROUP_DICT: Record<Lang, Record<string, string>> = {
     "watchMvBtn": "▶ 观看《Say Hi》MV",
     "sunoLink": "在 Suno 上收听 ↗",
     "latestLabel": "最新单曲",
-    "latestBadge": "新单曲《{title}》上线啦！",
+    "latestBadge": "新MV《{title}》上线啦！",
     "discoTitle": "作品集",
     "youtubeLink": "在 YouTube 观看 ↗"
   },
@@ -351,7 +351,7 @@ export const GROUP_DICT: Record<Lang, Record<string, string>> = {
     "watchMvBtn": "▶ Guarda il MV di “Say Hi”",
     "sunoLink": "Ascolta su Suno ↗",
     "latestLabel": "Ultimo singolo",
-    "latestBadge": "Nuovo singolo — “{title}” è uscito!",
+    "latestBadge": "Nuovo MV — “{title}” è uscito!",
     "discoTitle": "Discografia",
     "youtubeLink": "Guarda su YouTube ↗"
   },
@@ -383,7 +383,7 @@ export const GROUP_DICT: Record<Lang, Record<string, string>> = {
     "watchMvBtn": "▶ Xem MV “Say Hi”",
     "sunoLink": "Nghe trên Suno ↗",
     "latestLabel": "Đĩa đơn mới nhất",
-    "latestBadge": "Đĩa đơn mới — “{title}” đã ra mắt!",
+    "latestBadge": "MV mới — “{title}” đã ra mắt!",
     "discoTitle": "Danh sách bài hát",
     "youtubeLink": "Xem trên YouTube ↗"
   },
@@ -415,7 +415,7 @@ export const GROUP_DICT: Record<Lang, Record<string, string>> = {
     "watchMvBtn": "▶ “Say Hi” MV देखें",
     "sunoLink": "Suno पर सुनें ↗",
     "latestLabel": "नवीनतम सिंगल",
-    "latestBadge": "नया सिंगल — “{title}” आ गया है!",
+    "latestBadge": "नया MV — “{title}” आ गया है!",
     "discoTitle": "डिस्कोग्राफ़ी",
     "youtubeLink": "YouTube पर देखें ↗"
   },
@@ -447,7 +447,7 @@ export const GROUP_DICT: Record<Lang, Record<string, string>> = {
     "watchMvBtn": "▶ شاهد فيديو «Say Hi»",
     "sunoLink": "استمع على Suno ↗",
     "latestLabel": "أحدث أغنية",
-    "latestBadge": "أغنية جديدة — «{title}» صدرت!",
+    "latestBadge": "فيديو كليب جديد — «{title}» صدر!",
     "discoTitle": "الأغاني",
     "youtubeLink": "شاهد على YouTube ↗"
   }
