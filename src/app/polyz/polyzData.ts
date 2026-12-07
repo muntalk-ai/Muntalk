@@ -33,9 +33,12 @@ export const POLYZ_MEMBERS: PolyzMember[] = [
 ];
 
 // Newest first. Empty id = MV not uploaded yet (button disabled).
-export type PolyzSong = { id: string; title: string };
+export type PolyzSong = { id: string; title: string; debut?: boolean };
 export const POLYZ_SONGS: PolyzSong[] = [
-  { id: 'XaRZN8YAgTo', title: 'Hello, World!' },
+  { id: 'Sl10FRVCMd4', title: 'Typhoon' },
+  { id: 'zTyapVnTD1I', title: 'Underdog' },
+  { id: 'dP-7qEZ7w_E', title: 'Wildcard' },
+  { id: 'XaRZN8YAgTo', title: 'Hello, World!', debut: true },
 ];
 
 export const polyzWatch = (id: string) => `https://www.youtube.com/watch?v=${id}`;

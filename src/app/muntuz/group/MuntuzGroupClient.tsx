@@ -20,11 +20,17 @@ const SUNO_HELLO_DREAM = 'https://suno.com/song/56b90a18-e982-45d5-ae4b-ed831ebe
 // listed in the Discography grid.
 type Song = { id: string; title: string; suno?: string };
 const SONGS: Song[] = [
+  { id: 'WekbihgKb5k', title: 'Hello, Dream! (v2)', suno: SUNO_HELLO_DREAM },
+  { id: '7R1AF-HmFTM', title: 'Say Hi (v3)', suno: SUNO_SAY_HI },
+  { id: 'bSjxgdWPqEg', title: 'Tic Tac' },
+  { id: 'Hg82LC_l7JY', title: 'Say Hi (v2)', suno: SUNO_SAY_HI },
+  { id: '7KA9-fp3vjs', title: 'Starfish' },
   { id: 'rTrMNreTnQw', title: 'Fizz Pop' },
   { id: 'FBbdDG1iSz8', title: 'Hello, Dream!', suno: SUNO_HELLO_DREAM },
   { id: 'sxKD6aYu-Nc', title: 'Say Hi', suno: SUNO_SAY_HI },
 ];
-const SAY_HI_ID = 'sxKD6aYu-Nc';
+// Newest "Say Hi" MV version — used by the Say Hi buttons and old ?mv=1 links.
+const SAY_HI_ID = '7R1AF-HmFTM';
 const ytWatch = (id: string) => `https://www.youtube.com/watch?v=${id}`;
 const ytEmbed = (id: string) => `https://www.youtube-nocookie.com/embed/${id}`;
 const ytThumb = (id: string) => `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`;
@@ -114,7 +120,7 @@ export default function MuntuzGroupClient() {
         {/* Latest single — always SONGS[0]. */}
         <section>
           <p className="mx-auto w-fit rounded-full bg-violet-600 px-4 py-1.5 text-xs font-extrabold text-white">
-            ✨ {t('latestBadge')}
+            ✨ {t('latestBadge').replace('{title}', latest.title)}
           </p>
           <div className="mt-4 rounded-3xl bg-white p-5 shadow-md ring-1 ring-slate-100">
             <button

@@ -28,7 +28,9 @@ const DICT: Record<L, Record<string, string>> = {
     membersTitle: 'Members',
     latestLabel: 'Latest single',
     debutLabel: 'Debut single',
-    watch: '▶ Watch the “Hello, World!” MV on YouTube',
+    watch: '▶ Watch the “{title}” MV on YouTube',
+    discoTitle: 'Discography',
+    youtubeLink: 'Watch on YouTube →',
     soon: 'MV coming soon',
     aiNote: 'POLYZ are AI characters, not real people.',
     sisterTitle: 'Meet MUNTUZ too',
@@ -45,7 +47,9 @@ const DICT: Record<L, Record<string, string>> = {
     membersTitle: '멤버',
     latestLabel: '최신 싱글',
     debutLabel: '데뷔 싱글',
-    watch: '▶ 유튜브에서 “Hello, World!” MV 보기',
+    watch: '▶ 유튜브에서 “{title}” MV 보기',
+    discoTitle: '디스코그래피',
+    youtubeLink: '유튜브에서 보기 →',
     soon: 'MV 곧 공개',
     aiNote: 'POLYZ는 실제 사람이 아닌 AI 캐릭터예요.',
     sisterTitle: 'MUNTUZ도 만나보세요',
@@ -155,7 +159,7 @@ export default function PolyzClient() {
             </a>
           ) : null}
           <p className="mt-4 text-xs font-bold uppercase tracking-wider text-[#8D98B0]">
-            {t('latestLabel')} · {t('debutLabel')}
+            {t('latestLabel')}{latest?.debut ? ` · ${t('debutLabel')}` : ''}
           </p>
           <p className="mt-1 text-xl font-extrabold">“{latest.title}”</p>
           {hasMv ? (
@@ -165,7 +169,7 @@ export default function PolyzClient() {
               rel="noopener noreferrer"
               className="mt-3 inline-block rounded-full bg-[#2453D6] px-5 py-2.5 text-sm font-bold text-white hover:brightness-110"
             >
-              {t('watch')}
+              {t('watch').replace('{title}', latest.title)}
             </a>
           ) : (
             <span
@@ -176,6 +180,35 @@ export default function PolyzClient() {
             </span>
           )}
         </section>
+
+        {/* Discography — every MV, newest first (POLYZ_SONGS order). */}
+        {POLYZ_SONGS.length > 1 ? (
+          <section className="mt-10">
+            <h2 className="text-center text-xl font-extrabold">{t('discoTitle')}</h2>
+            <div className="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-3">
+              {POLYZ_SONGS.map((song) => (
+                <a
+                  key={song.id}
+                  href={polyzWatch(song.id)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block overflow-hidden rounded-2xl bg-white/5 ring-1 ring-white/10 hover:brightness-110"
+                >
+                  <img
+                    src={polyzThumb(song.id)}
+                    alt={`POLYZ — “${song.title}” music video`}
+                    loading="lazy"
+                    className="aspect-video w-full object-cover"
+                  />
+                  <div className="p-3">
+                    <h3 className="text-sm font-extrabold">“{song.title}”</h3>
+                    <p className="mt-1 text-xs font-bold text-[#7FC4F5]">{t('youtubeLink')}</p>
+                  </div>
+                </a>
+              ))}
+            </div>
+          </section>
+        ) : null}
 
         {/* AI note */}
         <p className="mt-6 text-center text-sm font-bold text-[#B9C3D8]">{t('aiNote')}</p>
