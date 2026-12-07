@@ -20,6 +20,7 @@ const SUNO_HELLO_DREAM = 'https://suno.com/song/56b90a18-e982-45d5-ae4b-ed831ebe
 // listed in the Discography grid.
 type Song = { id: string; title: string; suno?: string };
 const SONGS: Song[] = [
+  { id: 'bCgD-kEvSIc', title: 'Queen Mode' },
   { id: 'WekbihgKb5k', title: 'Hello, Dream! (v2)', suno: SUNO_HELLO_DREAM },
   { id: '7R1AF-HmFTM', title: 'Say Hi (v3)', suno: SUNO_SAY_HI },
   { id: 'bSjxgdWPqEg', title: 'Tic Tac' },
