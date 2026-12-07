@@ -166,7 +166,7 @@ const DICT: Record<Lang, Record<string, string>> = {
     "polyzTitle": "Meet POLYZ, MUNTUZ's brother group",
     "polyzDesc": "Jiho, Ren, Leo, Kai and Ian are POLYZ — a five-member K-pop boy group of AI characters. The name is Polyglot + Z, and their debut single is \"Hello, World!\".",
     "polyzCta": "Meet POLYZ",
-    "polyzWatch": "Watch the \"Hello, World!\" MV",
+    "polyzWatch": "Watch the \"{title}\" MV",
     "polyzSoon": "\"Hello, World!\" MV coming soon",
     "polyzAi": "POLYZ members are AI characters.",
     "roleJiyoung": "Leader",
@@ -252,7 +252,7 @@ const DICT: Record<Lang, Record<string, string>> = {
     "polyzTitle": "MUNTUZ의 형제 그룹, POLYZ",
     "polyzDesc": "지호, 렌, 레오, 카이, 이안 — 다섯 AI 캐릭터로 이루어진 K팝 보이그룹 POLYZ예요. 그룹명은 Polyglot + Z, 데뷔곡은 \"Hello, World!\"예요.",
     "polyzCta": "POLYZ 만나기",
-    "polyzWatch": "\"Hello, World!\" MV 보기",
+    "polyzWatch": "\"{title}\" MV 보기",
     "polyzSoon": "\"Hello, World!\" MV 곧 공개",
     "polyzAi": "POLYZ 멤버는 AI 캐릭터예요.",
     "roleJiyoung": "리더",
@@ -7205,7 +7205,7 @@ export default function MuntuzLandingClient({ partnerCount }: { partnerCount: nu
               </a>
               {/* "Say Hi" MV (latest version) plays on YouTube. */}
               <a
-                href="https://www.youtube.com/watch?v=sxKD6aYu-Nc"
+                href="https://www.youtube.com/watch?v=7R1AF-HmFTM"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-full border-[1.5px] border-[#71827A] bg-transparent px-7 py-[14px] text-[16.5px] font-extrabold text-[#F3EDDC] hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
@@ -7289,7 +7289,7 @@ export default function MuntuzLandingClient({ partnerCount }: { partnerCount: nu
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 rounded-full border-[1.5px] border-[#4A5A80] bg-transparent px-7 py-[14px] text-[16.5px] font-extrabold text-white hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
                 >
-                  {t('polyzWatch')}
+                  {t('polyzWatch').replace('{title}', POLYZ_SONGS[0].title)}
                 </a>
               ) : (
                 <span
