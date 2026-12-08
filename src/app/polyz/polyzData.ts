@@ -35,6 +35,8 @@ export const POLYZ_MEMBERS: PolyzMember[] = [
 // Newest first. Empty id = MV not uploaded yet (button disabled).
 export type PolyzSong = { id: string; title: string; debut?: boolean };
 export const POLYZ_SONGS: PolyzSong[] = [
+  { id: 'UZnMkxt572Q', title: '너의 궤도 (Orbit)' },
+  { id: 'j1WphYR-8Ds', title: 'BREAK THE WALL' },
   { id: 'Sl10FRVCMd4', title: 'Typhoon' },
   { id: 'zTyapVnTD1I', title: 'Underdog' },
   { id: 'dP-7qEZ7w_E', title: 'Wildcard' },
