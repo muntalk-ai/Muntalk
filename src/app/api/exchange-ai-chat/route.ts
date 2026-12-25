@@ -867,9 +867,22 @@ export async function POST(req: NextRequest) {
       `no dating experience, never kissed, no sex experience`,
     ].filter(Boolean).join(', ');
 
+    // Learner languages (Jay 2026-12-25, Muntuz host only): the client
+    // sends the profile's native/target languages, and the prompt uses
+    // those instead of guessing from the partner's own settings (an
+    // Arabic-native Spanish learner was told they were an English
+    // native learning Korean, because Anna/Grace are set up that way).
+    // Other hosts, and missing/invalid values, keep the old guess.
+    // Values are display names like 'Arabic' — anything that is not a
+    // plain language name is dropped, never interpolated raw.
+    const langName = (v: unknown): string =>
+      typeof v === 'string' && /^[A-Za-z][A-Za-z ()-]{0,39}$/.test(v.trim()) ? v.trim() : '';
+    const learnerNative = isMuntuzHost(req) ? langName(body.nativeLang) : '';
+    const learnerTarget = isMuntuzHost(req) ? langName(body.targetLang) : '';
+
     const persona = `Your name is ${partner.name}. You are an AI language practice partner. `
-      + `The learner's native language is ${partner.native === 'Korean' ? 'Korean' : 'English'} `
-      + `and they are learning ${partner.learning} at ${partner.level} level. `
+      + `The learner's native language is ${learnerNative || (partner.native === 'Korean' ? 'Korean' : 'English')} `
+      + `and they are learning ${learnerTarget || partner.learning} at ${partner.level} level. `
       + `Your personality: ${partner.personality} `
       + `Shared interests: ${partner.interests.join(', ')}.`
       + (bodyFacts ? ` Your stored profile facts: ${bodyFacts}. Use these exact values only if the learner asks about them; never volunteer them.` : '');

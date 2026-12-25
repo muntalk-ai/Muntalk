@@ -36,9 +36,11 @@ import {
   COMM_MODES,
   CORRECTION_PREFS,
   COUNTRIES,
+  COUNTRY_FLAGS,
   GENDERS,
   GOALS,
   LANGUAGES,
+  LANGUAGE_FLAGS,
   LEVELS,
   REQUIRED_SUMMARY_ERROR,
   ageBandForAge,
@@ -686,6 +688,22 @@ export default function ExchangePage() {
     return host === 'muntuz.com' || host.endsWith('.muntuz.com') ? '/' : '/muntuz';
   })();
   const [tab, setTab] = useState<Tab>('discover');
+  // Muntuz-host gate for render-time differences (Jay 2026-12-25: the
+  // profile fixes below apply on muntuz.com only, muntalk.com keeps the
+  // old behaviour). Starts false so the first client render matches the
+  // server render; set once on mount. Event handlers keep calling
+  // isMuntuzHost() directly.
+  const [muntuzHost, setMuntuzHost] = useState(false);
+  useEffect(() => {
+    if (!isMuntuzHost()) return;
+    setMuntuzHost(true);
+    // /exchange?tab=profile — the landing header's Profile button lands
+    // here. Unknown values are ignored, so existing links are unchanged.
+    const requested = new URLSearchParams(window.location.search).get('tab');
+    if (requested === 'discover' || requested === 'chats' || requested === 'review' || requested === 'pro' || requested === 'profile') {
+      setTab(requested);
+    }
+  }, []);
   const [room, setRoom] = useState<Room>('ai');
   const [chats, setChats] = useState<Chat[]>([]);
   // Report & block: the chat being reported (modal open) + chosen reason,
@@ -1865,7 +1883,13 @@ export default function ExchangePage() {
               // bilingual — a native-language hello line first, then
               // the target greeting, then the native-language "which
               // language?" question (native === target → target only).
-              messages: [{ id: gid, from: 'partner', text: greetingForChat(p, targetLang, nativeLang), ai: true, at: Date.now() }],
+              // Jay 2026-12-25 (Muntuz host): a signed-in user's
+              // profile languages load async — opening a chat before
+              // the load lands used to freeze a greeting built from
+              // the homepage defaults (wrong languages mixed in).
+              // Until the profile has loaded, greet neutrally instead.
+              // Guests keep the homepage-language greeting (D18/D19).
+              messages: [{ id: gid, from: 'partner', text: isMuntuzHost() && user && !profileLoaded ? `Hi! I'm ${p.name}, your AI practice partner.` : greetingForChat(p, targetLang, nativeLang), ai: true, at: Date.now() }],
             },
           ]
     );
@@ -2322,11 +2346,16 @@ const doSayHello = (p: { id: string; name: string; flag: string }) => {
     // 서버가 오늘 새 채팅 수를 센다. 이후 메시지는 세지 않는다
     // (이미 시작한 대화는 무제한).
     const isNewChatStart = newChatPendingRef.current.has(activeChat.id);
+    // Jay 2026-12-25 (Muntuz host): send the learner's profile languages
+    // so the partner stops guessing them from its own settings (an
+    // Arabic-native Spanish learner was told their native language was
+    // English and they were learning Korean). The server only honours
+    // these on the Muntuz host.
     try {
       const res = await apiFetch('/api/exchange-ai-chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ partnerId: activeChat.partnerId, message: text, history, sentPhotos, turnsSincePhoto, memory: memoryRef.current[activeChat.partnerId] || undefined, deviceId: getDeviceId() || undefined, ...(isNewChatStart ? { newChat: true } : {}) }),
+        body: JSON.stringify({ partnerId: activeChat.partnerId, message: text, history, sentPhotos, turnsSincePhoto, memory: memoryRef.current[activeChat.partnerId] || undefined, deviceId: getDeviceId() || undefined, ...(isNewChatStart ? { newChat: true } : {}), ...(isMuntuzHost() ? { nativeLang, targetLang } : {}) }),
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) {
@@ -2897,6 +2926,15 @@ const doSayHello = (p: { id: string; name: string; flag: string }) => {
     return t.toISOString().slice(0, 10);
   })();
 
+  // Same-gender-only also filters AI Rooms (Jay 2026-12-25, Muntuz host
+  // only): with the setting on and a Female/Male profile gender, only
+  // same-gender AI partners are listed. Non-binary / Prefer not to say /
+  // unset shows everyone, and muntalk.com always shows everyone.
+  const visibleAiPartners =
+    muntuzHost && sameGenderOnly && (gender === 'Female' || gender === 'Male')
+      ? AI_PARTNERS.filter((p) => p.gender === gender)
+      : AI_PARTNERS;
+
   const tabButton = (t: { id: Tab; label: string; icon: string }, vertical: boolean) => (
     <button
       key={t.id}
@@ -2970,7 +3008,7 @@ const doSayHello = (p: { id: string; name: string; flag: string }) => {
             <span className="ml-auto flex min-w-0 items-center gap-2">
               <span className="flex min-w-0 items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-1.5 text-xs font-bold text-emerald-700 ring-1 ring-emerald-200">
                 <span className="inline-block h-2 w-2 shrink-0 rounded-full bg-emerald-500" aria-hidden="true" />
-                <span className="min-w-0 truncate">{user.displayName || user.email?.split('@')[0] || 'Learner'}<span className="hidden sm:inline"> · Signed in</span></span>
+                <span className="min-w-0 truncate">{(muntuzHost ? nickname.trim() : '') || user.displayName || user.email?.split('@')[0] || 'Learner'}<span className="hidden sm:inline"> · Signed in</span></span>
               </span>
               <button
                 type="button"
@@ -3019,7 +3057,7 @@ const doSayHello = (p: { id: string; name: string; flag: string }) => {
               <div className="mt-3 flex items-center gap-2 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm font-semibold text-amber-900">
                 <span className="inline-block h-2.5 w-2.5 shrink-0 rounded-full bg-emerald-500" aria-hidden="true" />
                 <span>
-                  Online now: {AI_PARTNERS.length} AI partners ready to practice
+                  Online now: {visibleAiPartners.length} AI partners ready to practice
                 </span>
               </div>
               {/* Mobile-only entry points: the sidebar tab switcher is
@@ -3064,7 +3102,7 @@ const doSayHello = (p: { id: string; name: string; flag: string }) => {
                     🤖 {AI_DISCLOSURE} Every AI card and AI message here is marked &ldquo;AI&rdquo;.
                   </div>
                   <p className="mt-3 text-sm text-slate-500">
-                    {AI_PARTNERS.length} AI practice partners — no language filter. Pick anyone and practice in any language. They are always online — start a chat and get a real AI reply.
+                    {visibleAiPartners.length} AI practice partners — no language filter. Pick anyone and practice in any language. They are always online — start a chat and get a real AI reply.
                   </p>
                   {!user && !authLoading && (
                     <p className="mt-2 text-sm font-semibold text-violet-700">
@@ -3072,7 +3110,7 @@ const doSayHello = (p: { id: string; name: string; flag: string }) => {
                     </p>
                   )}
                   <div className="mt-4 grid grid-cols-[minmax(0,1fr)] gap-4 sm:grid-cols-2">
-                    {AI_PARTNERS.map((p) => (
+                    {visibleAiPartners.map((p) => (
                       <article key={p.id} className="min-w-0 rounded-2xl border border-amber-100 bg-white p-4 shadow-sm transition-shadow hover:shadow-md sm:p-5">
                         <div className="flex items-start gap-3">
                           <button
@@ -4090,7 +4128,7 @@ const doSayHello = (p: { id: string; name: string; flag: string }) => {
                       <select value={nativeLang} onChange={(e) => setNativeLang(e.target.value)} required aria-required="true" aria-invalid={!!liveProfileErrors.nativeLang} className={`mt-1 w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 font-normal outline-none focus:border-violet-400 focus:ring-2 focus:ring-violet-100${reqErrCls(!!liveProfileErrors.nativeLang)}`}>
                         <option value="">Select a language</option>
                         {LANGUAGES.map((l) => (
-                          <option key={l}>{l}</option>
+                          <option key={l} value={l}>{muntuzHost && LANGUAGE_FLAGS[l] ? `${LANGUAGE_FLAGS[l]} ${l}` : l}</option>
                         ))}
                       </select>
                       <ReqError msg={liveProfileErrors.nativeLang} />
@@ -4100,7 +4138,7 @@ const doSayHello = (p: { id: string; name: string; flag: string }) => {
                       <select value={targetLang} onChange={(e) => setTargetLang(e.target.value)} required aria-required="true" aria-invalid={!!liveProfileErrors.targetLang} className={`mt-1 w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 font-normal outline-none focus:border-violet-400 focus:ring-2 focus:ring-violet-100${reqErrCls(!!liveProfileErrors.targetLang)}`}>
                         <option value="">Select a language</option>
                         {LANGUAGES.map((l) => (
-                          <option key={l}>{l}</option>
+                          <option key={l} value={l}>{muntuzHost && LANGUAGE_FLAGS[l] ? `${LANGUAGE_FLAGS[l]} ${l}` : l}</option>
                         ))}
                       </select>
                       <ReqError msg={liveProfileErrors.targetLang} />
@@ -4159,7 +4197,7 @@ const doSayHello = (p: { id: string; name: string; flag: string }) => {
                       <select value={country} onChange={(e) => setCountry(e.target.value)} required aria-required="true" aria-invalid={!!liveProfileErrors.country} className={`mt-1 w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 font-normal outline-none focus:border-violet-400 focus:ring-2 focus:ring-violet-100${reqErrCls(!!liveProfileErrors.country)}`}>
                         <option value="">Select a country</option>
                         {COUNTRIES.map((c) => (
-                          <option key={c}>{c}</option>
+                          <option key={c} value={c}>{muntuzHost && COUNTRY_FLAGS[c] ? `${COUNTRY_FLAGS[c]} ${c}` : c}</option>
                         ))}
                       </select>
                       <ReqError msg={liveProfileErrors.country} />
