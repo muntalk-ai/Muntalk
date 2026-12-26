@@ -28,7 +28,7 @@
 // claiming the signup succeeded. Rules snippet:
 //   firestore-snippets/muntuz-waitlist.rules.txt
 import { useEffect, useRef, useState } from 'react';
-import { addDoc, collection, serverTimestamp } from 'firebase/firestore';
+import { addDoc, collection, doc, getDoc, serverTimestamp } from 'firebase/firestore';
 import { signOut } from 'firebase/auth';
 import { auth, db } from '@/lib/firebase';
 import { useAuth } from '@/context/AuthContext';
@@ -143,6 +143,9 @@ const DICT: Record<Lang, Record<string, string>> = {
     // QA 11-16 Muntuz D11: header Sign up — other languages fall back to
     // this English string via t() (DICT[lang][key] ?? DICT.en[key]).
     "signupBtn": "Sign up",
+    // Header Profile button (Jay 2026-12-25); other languages fall
+    // back to this English string via t(), like signupBtn.
+    "profileBtn": "Profile",
     "logoutBtn": "Log out",
     "native": "Native language",
     "badge": "AI language exchange",
@@ -230,6 +233,7 @@ const DICT: Record<Lang, Record<string, string>> = {
     "navRooms": "피플 룸",
     "navPricing": "요금제",
     "loginBtn": "로그인",
+    "profileBtn": "프로필",
     "logoutBtn": "로그아웃",
     "native": "모국어",
     "badge": "AI 언어교환",
@@ -6773,6 +6777,30 @@ function localDigits(n: number, lang: string): string {
 
 export default function MuntuzLandingClient({ partnerCount }: { partnerCount: number }) {
   const { user, loading: authLoading } = useAuth();
+  // Header name (Jay 2026-12-25): show the Exchange profile nickname
+  // when one is set, not the account name (profile said Nick, header
+  // said the Google account name). Best-effort read; any failure keeps
+  // the account-name fallback below.
+  const [profileNickname, setProfileNickname] = useState('');
+  useEffect(() => {
+    if (!user) {
+      setProfileNickname('');
+      return;
+    }
+    let cancelled = false;
+    getDoc(doc(db, 'exchange_profiles', user.uid))
+      .then((snap) => {
+        if (cancelled || !snap.exists()) return;
+        const nickname = snap.data().nickname;
+        if (typeof nickname === 'string' && nickname.trim()) setProfileNickname(nickname.trim());
+      })
+      .catch(() => {
+        /* header keeps the account name */
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [user]);
   // QA 11-16 Muntuz D18: UI 언어 선택을 localStorage + 쿠키에 저장하고
   // 마운트 시 복원한다 — 이전에는 state만이라 페이지를 벗어나면 영어로
   // 돌아갔다. (서버 렌더 시 localStorage 접근은 throw → catch로 'en'.)
@@ -7048,9 +7076,17 @@ export default function MuntuzLandingClient({ partnerCount }: { partnerCount: nu
                 <span className="hidden min-w-0 items-center gap-1.5 text-sm font-bold text-[#1E2A25] sm:flex">
                   <span className="inline-block h-2 w-2 rounded-full bg-green-500" aria-hidden="true" />
                   <span className="max-w-[64px] truncate sm:max-w-[90px]">
-                    {user.displayName || user.email?.split('@')[0] || 'Learner'}
+                    {profileNickname || user.displayName || user.email?.split('@')[0] || 'Learner'}
                   </span>
                 </span>
+                {/* Profile menu (Jay 2026-12-25): straight to the
+                    Exchange Profile tab. */}
+                <a
+                  href="/exchange?tab=profile"
+                  className="shrink-0 whitespace-nowrap rounded-full bg-white px-2 py-2 text-sm font-bold text-[#5D6C63] ring-1 ring-[#E7DCC8] hover:bg-[#FFF9EF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0E7C66] sm:px-3"
+                >
+                  {t('profileBtn')}
+                </a>
                 <button
                   type="button"
                   onClick={handleSignOut}

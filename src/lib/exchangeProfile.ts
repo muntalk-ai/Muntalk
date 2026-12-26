@@ -53,6 +53,20 @@ export const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'] as const;
 export const LANGUAGES: readonly string[] = [
   ...new Set(LEARN_LANGUAGES.map((l) => l.label.replace(/ \([^)]*\)$/, ''))),
 ];
+// Flag emoji per picker language, reusing LEARN_LANGUAGES' flags (Jay
+// 2026-12-25: country/language pickers show a flag next to the name).
+// Regional variants collapse the same way as LANGUAGES; the first entry
+// wins, except English, whose first variant is (AU) — the picker shows
+// the US flag. Display only: stored values stay plain names.
+export const LANGUAGE_FLAGS: Record<string, string> = (() => {
+  const flags: Record<string, string> = {};
+  for (const l of LEARN_LANGUAGES) {
+    const name = l.label.replace(/ \([^)]*\)$/, '');
+    if (!(name in flags)) flags[name] = l.flag;
+  }
+  flags.English = '🇺🇸';
+  return flags;
+})();
 // 'Not sure' added 2026-11-26 (level is now required — Jay). Stored as its
 // own value; nothing ranks levels, it is only shown and used as an exact
 // Discover filter.
@@ -69,6 +83,25 @@ export const COUNTRIES = [
   'United Arab Emirates', 'United Kingdom', 'United States', 'Uzbekistan', 'Vietnam',
   'Other',
 ];
+// Flag emoji per picker country (Jay 2026-12-25, same request as
+// LANGUAGE_FLAGS above). Display only: stored values stay plain names.
+export const COUNTRY_FLAGS: Record<string, string> = {
+  Argentina: '🇦🇷', Australia: '🇦🇺', Austria: '🇦🇹', Bangladesh: '🇧🇩',
+  Belgium: '🇧🇪', Brazil: '🇧🇷', Canada: '🇨🇦', Chile: '🇨🇱', China: '🇨🇳',
+  Colombia: '🇨🇴', Egypt: '🇪🇬', France: '🇫🇷', Germany: '🇩🇪',
+  'Hong Kong': '🇭🇰', India: '🇮🇳', Indonesia: '🇮🇩', Iran: '🇮🇷',
+  Ireland: '🇮🇪', Israel: '🇮🇱', Italy: '🇮🇹', Japan: '🇯🇵',
+  Kazakhstan: '🇰🇿', Kenya: '🇰🇪', Malaysia: '🇲🇾', Mexico: '🇲🇽',
+  Mongolia: '🇲🇳', Morocco: '🇲🇦', Myanmar: '🇲🇲', Nepal: '🇳🇵',
+  Netherlands: '🇳🇱', 'New Zealand': '🇳🇿', Nigeria: '🇳🇬', Pakistan: '🇵🇰',
+  Peru: '🇵🇪', Philippines: '🇵🇭', Poland: '🇵🇱', Portugal: '🇵🇹',
+  Russia: '🇷🇺', 'Saudi Arabia': '🇸🇦', Singapore: '🇸🇬',
+  'South Africa': '🇿🇦', 'South Korea': '🇰🇷', Spain: '🇪🇸',
+  'Sri Lanka': '🇱🇰', Switzerland: '🇨🇭', Taiwan: '🇹🇼', Thailand: '🇹🇭',
+  Turkey: '🇹🇷', Ukraine: '🇺🇦', 'United Arab Emirates': '🇦🇪',
+  'United Kingdom': '🇬🇧', 'United States': '🇺🇸', Uzbekistan: '🇺🇿',
+  Vietnam: '🇻🇳', Other: '🌐',
+};
 
 export function calcAge(birthdate: string): number | null {
   const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(birthdate);

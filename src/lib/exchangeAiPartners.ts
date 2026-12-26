@@ -71,6 +71,8 @@ export const AI_DISCLOSURE =
 export type AiPartner = {
   id: string;
   name: string;
+  /** Partner gender — drives the same-gender-only filter on AI Rooms (Muntuz host). */
+  gender: 'Female' | 'Male';
   native: 'Korean' | 'English';
   learning: 'English' | 'Korean' | 'Spanish' | 'French' | 'Chinese';
   level: 'Beginner' | 'Intermediate' | 'Advanced';
@@ -119,6 +121,7 @@ export const AI_PARTNERS: AiPartner[] = [
   {
     id: 'ai-jiho',
     name: 'Jiho',
+    gender: 'Male',
     native: 'Korean',
     nativeLanguages: ['Korean', 'English'],
     learning: 'English',
@@ -152,6 +155,7 @@ export const AI_PARTNERS: AiPartner[] = [
   {
     id: 'ai-ren',
     name: 'Ren',
+    gender: 'Male',
     native: 'Korean',
     nativeLanguages: ['Korean', 'English'],
     learning: 'English',
@@ -185,6 +189,7 @@ export const AI_PARTNERS: AiPartner[] = [
   {
     id: 'ai-leo',
     name: 'Leo',
+    gender: 'Male',
     native: 'Korean',
     nativeLanguages: ['Korean', 'English'],
     learning: 'English',
@@ -218,6 +223,7 @@ export const AI_PARTNERS: AiPartner[] = [
   {
     id: 'ai-kai',
     name: 'Kai',
+    gender: 'Male',
     native: 'Korean',
     nativeLanguages: ['Korean', 'English'],
     learning: 'English',
@@ -251,6 +257,7 @@ export const AI_PARTNERS: AiPartner[] = [
   {
     id: 'ai-ian',
     name: 'Ian',
+    gender: 'Male',
     native: 'Korean',
     nativeLanguages: ['Korean', 'English'],
     learning: 'English',
@@ -285,6 +292,7 @@ export const AI_PARTNERS: AiPartner[] = [
   {
     id: 'ai-anna',
     name: 'Anna',
+    gender: 'Female',
     native: 'English',
     learning: 'Korean',
     level: 'Intermediate',
@@ -314,6 +322,7 @@ export const AI_PARTNERS: AiPartner[] = [
   {
     id: 'ai-kate',
     name: 'Kate',
+    gender: 'Female',
     native: 'English',
     learning: 'Korean',
     level: 'Intermediate',
@@ -343,6 +352,7 @@ export const AI_PARTNERS: AiPartner[] = [
   {
     id: 'ai-sophie',
     name: 'Sophie',
+    gender: 'Female',
     native: 'English',
     learning: 'Korean',
     level: 'Intermediate',
@@ -372,6 +382,7 @@ export const AI_PARTNERS: AiPartner[] = [
   {
     id: 'ai-emma',
     name: 'Emma',
+    gender: 'Female',
     native: 'English',
     learning: 'Korean',
     level: 'Intermediate',
@@ -401,6 +412,7 @@ export const AI_PARTNERS: AiPartner[] = [
   {
     id: 'ai-ava',
     name: 'Ava',
+    gender: 'Female',
     native: 'English',
     learning: 'Korean',
     level: 'Intermediate',
@@ -430,6 +442,7 @@ export const AI_PARTNERS: AiPartner[] = [
   {
     id: 'ai-ella',
     name: 'Ella',
+    gender: 'Female',
     native: 'English',
     learning: 'Korean',
     level: 'Intermediate',
@@ -459,6 +472,7 @@ export const AI_PARTNERS: AiPartner[] = [
   {
     id: 'ai-grace',
     name: 'Grace',
+    gender: 'Female',
     native: 'English',
     learning: 'Korean',
     level: 'Intermediate',
@@ -488,6 +502,7 @@ export const AI_PARTNERS: AiPartner[] = [
   {
     id: 'ai-ruby',
     name: 'Ruby',
+    gender: 'Female',
     native: 'English',
     learning: 'Korean',
     level: 'Intermediate',
@@ -518,6 +533,7 @@ export const AI_PARTNERS: AiPartner[] = [
   {
     id: 'ai-sofia',
     name: 'Sofia',
+    gender: 'Female',
     native: 'English',
     learning: 'Spanish',
     level: 'Intermediate',
@@ -551,6 +567,7 @@ export const AI_PARTNERS: AiPartner[] = [
   {
     id: 'ai-amara',
     name: 'Amara',
+    gender: 'Female',
     native: 'English',
     learning: 'Chinese',
     level: 'Intermediate',
@@ -585,6 +602,7 @@ export const AI_PARTNERS: AiPartner[] = [
   {
     id: 'ai-dara',
     name: 'Dara',
+    gender: 'Female',
     native: 'Korean',
     learning: 'English',
     level: 'Intermediate',
@@ -614,6 +632,7 @@ export const AI_PARTNERS: AiPartner[] = [
   {
     id: 'ai-diego',
     name: 'Diego',
+    gender: 'Male',
     native: 'Korean',
     learning: 'English',
     level: 'Intermediate',
@@ -643,6 +662,7 @@ export const AI_PARTNERS: AiPartner[] = [
   {
     id: 'ai-mina',
     name: 'Mina',
+    gender: 'Female',
     native: 'Korean',
     learning: 'English',
     level: 'Beginner',
@@ -672,6 +692,7 @@ export const AI_PARTNERS: AiPartner[] = [
   {
     id: 'ai-mateo',
     name: 'Mateo',
+    gender: 'Male',
     native: 'Korean',
     learning: 'English',
     level: 'Beginner',
@@ -701,6 +722,7 @@ export const AI_PARTNERS: AiPartner[] = [
   {
     id: 'ai-chaewon',
     name: 'Chaewon',
+    gender: 'Female',
     native: 'Korean',
     learning: 'English',
     level: 'Advanced',
@@ -730,6 +752,7 @@ export const AI_PARTNERS: AiPartner[] = [
   {
     id: 'ai-kyungmin',
     name: 'Kyungmin',
+    gender: 'Male',
     native: 'English',
     learning: 'Korean',
     level: 'Advanced',
@@ -759,6 +782,7 @@ export const AI_PARTNERS: AiPartner[] = [
   {
     id: 'ai-yerin',
     name: 'Yerin',
+    gender: 'Female',
     native: 'Korean',
     learning: 'English',
     level: 'Intermediate',
@@ -788,6 +812,7 @@ export const AI_PARTNERS: AiPartner[] = [
   {
     id: 'ai-lucas',
     name: 'Lucas',
+    gender: 'Male',
     native: 'Korean',
     learning: 'English',
     level: 'Intermediate',
@@ -817,6 +842,7 @@ export const AI_PARTNERS: AiPartner[] = [
   {
     id: 'ai-haeun',
     name: 'Haeun',
+    gender: 'Female',
     native: 'English',
     learning: 'Korean',
     level: 'Intermediate',
@@ -846,6 +872,7 @@ export const AI_PARTNERS: AiPartner[] = [
   {
     id: 'ai-adrian',
     name: 'Adrian',
+    gender: 'Male',
     native: 'English',
     learning: 'Korean',
     level: 'Intermediate',
@@ -875,6 +902,7 @@ export const AI_PARTNERS: AiPartner[] = [
   {
     id: 'ai-soojin',
     name: 'Soojin',
+    gender: 'Female',
     native: 'Korean',
     learning: 'English',
     level: 'Beginner',
@@ -904,6 +932,7 @@ export const AI_PARTNERS: AiPartner[] = [
   {
     id: 'ai-jaehyun',
     name: 'Jaehyun',
+    gender: 'Male',
     native: 'Korean',
     learning: 'English',
     level: 'Advanced',
@@ -933,6 +962,7 @@ export const AI_PARTNERS: AiPartner[] = [
   {
     id: 'ai-hyejin',
     name: 'Hyejin',
+    gender: 'Female',
     native: 'English',
     learning: 'Korean',
     level: 'Advanced',
@@ -962,6 +992,7 @@ export const AI_PARTNERS: AiPartner[] = [
   {
     id: 'ai-rafael',
     name: 'Rafael',
+    gender: 'Male',
     native: 'English',
     learning: 'Korean',
     level: 'Beginner',
@@ -991,6 +1022,7 @@ export const AI_PARTNERS: AiPartner[] = [
   {
     id: 'ai-nari',
     name: 'Nari',
+    gender: 'Female',
     native: 'Korean',
     learning: 'English',
     level: 'Intermediate',
@@ -1020,6 +1052,7 @@ export const AI_PARTNERS: AiPartner[] = [
   {
     id: 'ai-ryan',
     name: 'Ryan',
+    gender: 'Male',
     native: 'English',
     learning: 'Korean',
     level: 'Intermediate',
@@ -1049,6 +1082,7 @@ export const AI_PARTNERS: AiPartner[] = [
   {
     id: 'ai-eunbi',
     name: 'Eunbi',
+    gender: 'Female',
     native: 'English',
     learning: 'Korean',
     level: 'Beginner',
@@ -1078,6 +1112,7 @@ export const AI_PARTNERS: AiPartner[] = [
   {
     id: 'ai-sarang',
     name: 'Sarang',
+    gender: 'Female',
     native: 'Korean',
     learning: 'English',
     level: 'Intermediate',
@@ -1107,6 +1142,7 @@ export const AI_PARTNERS: AiPartner[] = [
   {
     id: 'ai-valentina',
     name: 'Valentina',
+    gender: 'Female',
     native: 'English',
     learning: 'Korean',
     level: 'Intermediate',
@@ -1136,6 +1172,7 @@ export const AI_PARTNERS: AiPartner[] = [
   {
     id: 'ai-lily',
     name: 'Lily',
+    gender: 'Female',
     native: 'English',
     learning: 'Korean',
     level: 'Beginner',
@@ -1166,6 +1203,7 @@ export const AI_PARTNERS: AiPartner[] = [
   {
     id: 'ai-yuna',
     name: 'Yuna',
+    gender: 'Female',
     native: 'Korean',
     learning: 'English',
     level: 'Intermediate',
@@ -1195,6 +1233,7 @@ export const AI_PARTNERS: AiPartner[] = [
   {
     id: 'ai-joonho',
     name: 'Joonho',
+    gender: 'Male',
     native: 'Korean',
     learning: 'English',
     level: 'Beginner',
@@ -1224,6 +1263,7 @@ export const AI_PARTNERS: AiPartner[] = [
   {
     id: 'ai-sora',
     name: 'Sora',
+    gender: 'Female',
     native: 'Korean',
     learning: 'English',
     level: 'Intermediate',
@@ -1253,6 +1293,7 @@ export const AI_PARTNERS: AiPartner[] = [
   {
     id: 'ai-hyunwoo',
     name: 'Hyunwoo',
+    gender: 'Male',
     native: 'English',
     learning: 'Korean',
     level: 'Advanced',
@@ -1282,6 +1323,7 @@ export const AI_PARTNERS: AiPartner[] = [
   {
     id: 'ai-jiwoo',
     name: 'Jiwoo',
+    gender: 'Female',
     native: 'Korean',
     learning: 'English',
     level: 'Beginner',
@@ -1311,6 +1353,7 @@ export const AI_PARTNERS: AiPartner[] = [
   {
     id: 'ai-seojun',
     name: 'Seojun',
+    gender: 'Male',
     native: 'English',
     learning: 'Korean',
     level: 'Intermediate',
@@ -1340,6 +1383,7 @@ export const AI_PARTNERS: AiPartner[] = [
   {
     id: 'ai-nara',
     name: 'Nara',
+    gender: 'Female',
     native: 'Korean',
     learning: 'English',
     level: 'Intermediate',
@@ -1369,6 +1413,7 @@ export const AI_PARTNERS: AiPartner[] = [
   {
     id: 'ai-taeyang',
     name: 'Taeyang',
+    gender: 'Male',
     native: 'English',
     learning: 'Korean',
     level: 'Beginner',
@@ -1398,6 +1443,7 @@ export const AI_PARTNERS: AiPartner[] = [
   {
     id: 'ai-euna',
     name: 'Euna',
+    gender: 'Female',
     native: 'English',
     learning: 'Korean',
     level: 'Advanced',
@@ -1427,6 +1473,7 @@ export const AI_PARTNERS: AiPartner[] = [
   {
     id: 'ai-bora',
     name: 'Bora',
+    gender: 'Female',
     native: 'Korean',
     learning: 'English',
     level: 'Intermediate',
@@ -1456,6 +1503,7 @@ export const AI_PARTNERS: AiPartner[] = [
   {
     id: 'ai-jiyoung',
     name: 'Jiyoung',
+    gender: 'Female',
     native: 'Korean',
     learning: 'English',
     level: 'Intermediate',
@@ -1489,6 +1537,7 @@ export const AI_PARTNERS: AiPartner[] = [
   {
     id: 'ai-gabriel',
     name: 'Gabriel',
+    gender: 'Male',
     native: 'Korean',
     learning: 'English',
     level: 'Beginner',
@@ -1518,6 +1567,7 @@ export const AI_PARTNERS: AiPartner[] = [
   {
     id: 'ai-hana',
     name: 'Hana',
+    gender: 'Female',
     native: 'Korean',
     learning: 'English',
     level: 'Advanced',
@@ -1547,6 +1597,7 @@ export const AI_PARTNERS: AiPartner[] = [
   {
     id: 'ai-alejandro',
     name: 'Alejandro',
+    gender: 'Male',
     native: 'Korean',
     learning: 'English',
     level: 'Intermediate',
@@ -1576,6 +1627,7 @@ export const AI_PARTNERS: AiPartner[] = [
   {
     id: 'ai-seoyeon',
     name: 'Seoyeon',
+    gender: 'Female',
     native: 'Korean',
     learning: 'English',
     level: 'Beginner',
@@ -1605,6 +1657,7 @@ export const AI_PARTNERS: AiPartner[] = [
   {
     id: 'ai-alex',
     name: 'Alex',
+    gender: 'Male',
     native: 'English',
     learning: 'Korean',
     level: 'Intermediate',
@@ -1634,6 +1687,7 @@ export const AI_PARTNERS: AiPartner[] = [
   {
     id: 'ai-maya',
     name: 'Maya',
+    gender: 'Female',
     native: 'English',
     learning: 'Korean',
     level: 'Beginner',
@@ -1663,6 +1717,7 @@ export const AI_PARTNERS: AiPartner[] = [
   {
     id: 'ai-tom',
     name: 'Tom',
+    gender: 'Male',
     native: 'English',
     learning: 'Korean',
     level: 'Advanced',
@@ -1692,6 +1747,7 @@ export const AI_PARTNERS: AiPartner[] = [
   {
     id: 'ai-emily',
     name: 'Emily',
+    gender: 'Female',
     native: 'English',
     learning: 'Korean',
     level: 'Intermediate',
@@ -1725,6 +1781,7 @@ export const AI_PARTNERS: AiPartner[] = [
   {
     id: 'ai-chloe',
     name: 'Chloe',
+    gender: 'Female',
     native: 'English',
     learning: 'French',
     level: 'Intermediate',

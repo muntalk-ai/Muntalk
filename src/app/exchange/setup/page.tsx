@@ -27,10 +27,12 @@ import {
   COMM_MODES,
   CORRECTION_PREFS,
   COUNTRIES,
+  COUNTRY_FLAGS,
   GENDERS,
   GOALS,
   INTERESTS,
   LANGUAGES,
+  LANGUAGE_FLAGS,
   LEVELS,
   ageBandForAge,
   missingRequiredFields,
@@ -85,6 +87,14 @@ export default function ExchangeSetupPage() {
   // and cleared field by field as the user fills them in.
   const [fieldErrors, setFieldErrors] = useState<Partial<Record<RequiredField, string>>>({});
   const [triedSave, setTriedSave] = useState(false);
+  // Flag labels in the language/country pickers are Muntuz-host only
+  // (Jay 2026-12-25); muntalk.com keeps plain names. Starts false so
+  // the first client render matches the server render.
+  const [muntuzHost, setMuntuzHost] = useState(false);
+  useEffect(() => {
+    const host = window.location.hostname.toLowerCase();
+    setMuntuzHost(host === 'muntuz.com' || host.endsWith('.muntuz.com'));
+  }, []);
   useEffect(() => {
     if (triedSave) setFieldErrors(missingRequiredFields(form, { existingAgeBand: savedAgeBand }));
   }, [form, triedSave, savedAgeBand]);
@@ -275,7 +285,7 @@ export default function ExchangeSetupPage() {
                   <select value={form.nativeLang} onChange={(e) => setForm((cur) => ({ ...cur, nativeLang: e.target.value }))} required aria-required="true" aria-invalid={!!fieldErrors.nativeLang} className={inputCls + errCls(!!fieldErrors.nativeLang)}>
                     <option value="">Select a language</option>
                     {LANGUAGES.map((l) => (
-                      <option key={l}>{l}</option>
+                      <option key={l} value={l}>{muntuzHost && LANGUAGE_FLAGS[l] ? `${LANGUAGE_FLAGS[l]} ${l}` : l}</option>
                     ))}
                   </select>
                   <FieldError msg={fieldErrors.nativeLang} />
@@ -285,7 +295,7 @@ export default function ExchangeSetupPage() {
                   <select value={form.targetLang} onChange={(e) => setForm((cur) => ({ ...cur, targetLang: e.target.value }))} required aria-required="true" aria-invalid={!!fieldErrors.targetLang} className={inputCls + errCls(!!fieldErrors.targetLang)}>
                     <option value="">Select a language</option>
                     {LANGUAGES.map((l) => (
-                      <option key={l}>{l}</option>
+                      <option key={l} value={l}>{muntuzHost && LANGUAGE_FLAGS[l] ? `${LANGUAGE_FLAGS[l]} ${l}` : l}</option>
                     ))}
                   </select>
                   <FieldError msg={fieldErrors.targetLang} />
@@ -335,7 +345,7 @@ export default function ExchangeSetupPage() {
                   <select value={form.country} onChange={(e) => setForm((cur) => ({ ...cur, country: e.target.value }))} required aria-required="true" aria-invalid={!!fieldErrors.country} className={inputCls + errCls(!!fieldErrors.country)}>
                     <option value="">Select a country</option>
                     {COUNTRIES.map((c) => (
-                      <option key={c}>{c}</option>
+                      <option key={c} value={c}>{muntuzHost && COUNTRY_FLAGS[c] ? `${COUNTRY_FLAGS[c]} ${c}` : c}</option>
                     ))}
                   </select>
                   <FieldError msg={fieldErrors.country} />
