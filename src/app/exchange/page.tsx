@@ -2071,7 +2071,15 @@ const doSayHello = (p: { id: string; name: string; flag: string }) => {
     });
     if (stored?.activeChatId && loadedChats.some((c) => c.id === stored.activeChatId)) {
       setActiveChatId(stored.activeChatId);
-      setTab('chats');
+      // An explicit ?tab= link (e.g. the landing header's Profile
+      // button, /exchange?tab=profile) wins over restoring the open
+      // chat's tab — otherwise this effect, which runs after auth
+      // settles, clobbers the requested tab and lands the member in
+      // the chat window instead of the profile edit form
+      // (Jay 2026-12-26). The open chat is still restored, so the
+      // Chats tab shows it when the member goes there.
+      const requestedTab = new URLSearchParams(window.location.search).get('tab');
+      if (!requestedTab) setTab('chats');
     } else {
       setActiveChatId(null);
     }
